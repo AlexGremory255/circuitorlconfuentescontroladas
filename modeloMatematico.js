@@ -1,70 +1,121 @@
 "use strict";
 
-function quitarCeroNegativo(numero) { // Esta función asegura que los valores negativos se conviertan en cero, ya que no tienen sentido físico en este contexto.
-return numero === 0 ? 0 : numero; // funciona de la siguiente manera: si el número es exactamente cero, devuelve cero; de lo contrario, devuelve el número tal cual. Esto evita que se muestren valores negativos en los resultados del modelo matemático.
+/*
+Normaliza el cero negativo (-0) de punto flotante IEEE-754 a 0 positivo.
+Parametro: numero a limpiar.
+Retorna: 0 si el valor es exactamente cero; en cualquier otro caso conserva
+el valor original intacto (incluidos todos los valores negativos reales).
+*/
+function quitarCeroNegativo(numero) {
+return numero === 0 ? 0 : numero;
 }
 
-function calcularConstanteDeTiempo(resistencia, inductancia) { // Esta función calcula la constante de tiempo del circuito RL.
-var resistenciaEquivalente = resistencia / 3; // La resistencia equivalente se calcula dividiendo la resistencia total entre 3, lo que representa la distribución de la corriente en el circuito.
-var constanteTiempo = (3 * inductancia) / resistencia; // La constante de tiempo se calcula usando la fórmula τ = L / R, pero en este caso se multiplica por 3 debido a la configuración del circuito.
-var tiempoEstablecimiento = 5 * constanteTiempo; // El tiempo de establecimiento se define como 5 veces la constante de tiempo, lo que indica el tiempo necesario para que el circuito alcance un estado estable.
-var coeficienteEcuacion = resistencia / (3 * inductancia); // El coeficiente de la ecuación diferencial que describe el comportamiento del circuito se calcula como R / (3L), lo que refleja la relación entre la resistencia y la inductancia en el circuito.
+/*
+Calcula los parametros caracteristicos de la red RL paralela con fuente
+controlada 2i_R. Por LCK en el nodo superior (i_R + 2i_R = 3i_R), la fuente
+dependiente triplica la corriente drenada a tierra frente a la resistencia R.
+Parametros: resistencia (Ohms) e inductancia (Henrios).
+Retorna: objeto con resistenciaEquivalente (R/3), constanteTiempo (tau = 3L/R),
+tiempoEstablecimiento (5*tau) y coeficienteEcuacion (R/(3L)).
+*/
+function calcularConstanteDeTiempo(resistencia, inductancia) {
+var resistenciaEquivalente = resistencia / 3;
+var constanteTiempo = (3 * inductancia) / resistencia;
+var tiempoEstablecimiento = 5 * constanteTiempo;
+var coeficienteEcuacion = resistencia / (3 * inductancia);
 
-return { //bloque de retorno que contiene los valores calculados para la resistencia equivalente, la constante de tiempo, el tiempo de establecimiento y el coeficiente de la ecuación.
-resistenciaEquivalente: resistenciaEquivalente, 
+return {
+resistenciaEquivalente: resistenciaEquivalente,
 constanteTiempo: constanteTiempo,
 tiempoEstablecimiento: tiempoEstablecimiento,
 coeficienteEcuacion: coeficienteEcuacion
 };
 }
 
-function calcularCorrientes(corrienteInicial, constanteTiempo, tiempo) { // Esta función calcula las corrientes en el circuito RL en un momento dado.
-var factorExponencial = Math.exp(-tiempo / constanteTiempo); // Se calcula el factor exponencial que describe cómo la corriente decae con el tiempo en un circuito RL, utilizando la fórmula e^(-t/τ), donde t es el tiempo y τ es la constante de tiempo.
-var inductor = quitarCeroNegativo(corrienteInicial * factorExponencial); // La corriente a través del inductor se calcula multiplicando la corriente inicial por el factor exponencial, y se asegura que no sea negativa usando la función quitarCeroNegativo.
-var resistencia = quitarCeroNegativo(-inductor / 3); // La corriente a través de la resistencia se calcula como -1/3 de la corriente del inductor, reflejando la relación entre las corrientes en el circuito, y se asegura que no sea negativa.
-var dependiente = quitarCeroNegativo(2 * resistencia); // La corriente dependiente se calcula como el doble de la corriente a través de la resistencia, y se asegura que no sea negativa.
+/*
+Calcula las corrientes instantaneas en las tres ramas paralelas para t >= 0
+usando la solucion analitica i_L(t) = i_0 * e^(-t/tau) y la LCK en el nodo
+superior (i_R = -i_L/3, i_dep = 2i_R = -2i_L/3). Los signos negativos reales
+indican corriente opuesta a la referencia de flecha hacia abajo.
+Parametros: corrienteInicial (A), constanteTiempo (s) y tiempo (s).
+Retorna: objeto con corrientes inductor, resistencia y dependiente (A).
+*/
+function calcularCorrientes(corrienteInicial, constanteTiempo, tiempo) {
+var factorExponencial = Math.exp(-tiempo / constanteTiempo);
+var inductor = quitarCeroNegativo(corrienteInicial * factorExponencial);
+var resistencia = quitarCeroNegativo(-inductor / 3);
+var dependiente = quitarCeroNegativo(2 * resistencia);
 
-return { //bloque de retorno que contiene los valores calculados para las corrientes en el circuito.
+return {
 inductor: inductor,
 resistencia: resistencia,
 dependiente: dependiente
 };
 }
 
-function calcularVoltaje(resistencia, corrienteResistencia) { // Esta función calcula el voltaje en el circuito RL utilizando la ley de Ohm.
-return quitarCeroNegativo(resistencia * corrienteResistencia); // Se calcula el voltaje utilizando la ley de Ohm (V = I * R), y se asegura que no sea negativo.
+/*
+Calcula el voltaje comun v(t) = v_L(t) = v_R(t) del nodo superior respecto a
+tierra mediante la Ley de Ohm (v = R * i_R). Conserva el signo real negativo
+cuando i_R < 0 (polaridad opuesta al sentido + arriba, - abajo).
+Parametros: resistencia (Ohms) y corrienteResistencia (A).
+Retorna: voltaje instantaneo en Volts.
+*/
+function calcularVoltaje(resistencia, corrienteResistencia) {
+return quitarCeroNegativo(resistencia * corrienteResistencia);
 }
 
-function calcularPotencias(voltaje, corrientes) { // Esta función calcula las potencias en el circuito RL utilizando la fórmula de potencia eléctrica: P = V * I, donde P es la potencia, V es el voltaje y I es la corriente.
-return { //bloque de retorno que contiene los valores calculados para las potencias en el circuito.
-inductor: quitarCeroNegativo(voltaje * corrientes.inductor), // La potencia en el inductor se calcula multiplicando el voltaje por la corriente a través del inductor, y se asegura que no sea negativa.
-resistencia: quitarCeroNegativo(voltaje * corrientes.resistencia), // La potencia en la resistencia se calcula multiplicando el voltaje por la corriente a través de la resistencia, y se asegura que no sea negativa.
-dependiente: quitarCeroNegativo(voltaje * corrientes.dependiente) // La potencia dependiente se calcula multiplicando el voltaje por la corriente dependiente, y se asegura que no sea negativa.
+/*
+Calcula las potencias instantaneas (p = v * i) en cada elemento bajo
+convencion pasiva de signos: p < 0 indica que el elemento entrega energia al
+circuito (inductor) y p > 0 indica que absorbe o disipa energia (R y 2i_R),
+cumpliendo p_L + p_R + p_dep = 0 en todo instante.
+Parametros: voltaje comun (V) y objeto corrientes {inductor, resistencia, dependiente}.
+Retorna: objeto con potencias inductor, resistencia y dependiente (W).
+*/
+function calcularPotencias(voltaje, corrientes) {
+return {
+inductor: quitarCeroNegativo(voltaje * corrientes.inductor),
+resistencia: quitarCeroNegativo(voltaje * corrientes.resistencia),
+dependiente: quitarCeroNegativo(voltaje * corrientes.dependiente)
 };
 }
 
-function calcularEnergias(inductancia, corrienteInicial, constanteTiempo, tiempo) { // Esta función calcula las energías almacenadas en el circuito RL en un momento dado, utilizando la fórmula de energía almacenada en un inductor: E = 0.5 * L * I^2, donde E es la energía, L es la inductancia y I es la corriente.
-var energiaInicial = quitarCeroNegativo(0.5 * inductancia * corrienteInicial * corrienteInicial); // Se calcula la energía inicial almacenada en el inductor utilizando la fórmula de energía, y se asegura que no sea negativa.
-var factorDoble = Math.exp((-2 * tiempo) / constanteTiempo); // Se calcula el factor exponencial que describe cómo la energía decae con el tiempo en un circuito RL, utilizando la fórmula e^(-2t/τ), donde t es el tiempo y τ es la constante de tiempo.
+/*
+Calcula la energia magnetica inicial W_0 = 0.5 * L * i_0^2 y su evolucion
+temporal: energia remanente w_L(t) = W_0 * e^(-2t/tau), energia disipada en
+la resistencia w_R(t) = (W_0/3)(1 - e^(-2t/tau)) y energia absorbida por la
+fuente controlada w_dep(t) = (2W_0/3)(1 - e^(-2t/tau)), cumpliendo w_L + w_R + w_dep = W_0.
+Parametros: inductancia (H), corrienteInicial (A), constanteTiempo (s) y tiempo (s).
+Retorna: objeto con energias inicial, inductor, resistencia y dependiente (J).
+*/
+function calcularEnergias(inductancia, corrienteInicial, constanteTiempo, tiempo) {
+var energiaInicial = quitarCeroNegativo(0.5 * inductancia * corrienteInicial * corrienteInicial);
+var factorDoble = Math.exp((-2 * tiempo) / constanteTiempo);
 
-return { //bloque de retorno que contiene los valores calculados para las energías en el circuito.
-inicial: energiaInicial, // La energía inicial se calcula utilizando la fórmula de energía almacenada en un inductor.
-inductor: quitarCeroNegativo(energiaInicial * factorDoble), // La energía en el inductor se calcula multiplicando la energía inicial por el factor exponencial, y se asegura que no sea negativa.
-resistencia: quitarCeroNegativo((energiaInicial / 3) * (1 - factorDoble)), // La energía en la resistencia se calcula como 1/3 de la energía inicial multiplicada por (1 - factor exponencial), reflejando cómo la energía se disipa en la resistencia, y se asegura que no sea negativa.
-dependiente: quitarCeroNegativo(((2 * energiaInicial) / 3) * (1 - factorDoble)) // La energía dependiente se calcula como 2/3 de la energía inicial multiplicada por (1 - factor exponencial), reflejando cómo la energía se distribuye en el circuito, y se asegura que no sea negativa.
+return {
+inicial: energiaInicial,
+inductor: quitarCeroNegativo(energiaInicial * factorDoble),
+resistencia: quitarCeroNegativo((energiaInicial / 3) * (1 - factorDoble)),
+dependiente: quitarCeroNegativo(((2 * energiaInicial) / 3) * (1 - factorDoble))
 };
 }
 
-function evaluarCircuito(resistencia, inductancia, corrienteInicial, tiempo) { // Esta función evalúa el comportamiento del circuito RL en un momento dado, calculando las constantes, corrientes, voltaje, potencias y energías.
-var tiempoSeguro = Math.max(0, tiempo); // Se asegura que el tiempo no sea negativo, ya que no tiene sentido físico evaluar el circuito en un tiempo negativo.
-var constantes = calcularConstanteDeTiempo(resistencia, inductancia); // Se calculan las constantes del circuito, incluyendo la resistencia equivalente, la constante de tiempo, el tiempo de establecimiento y el coeficiente de la ecuación diferencial.
-var corrientes = calcularCorrientes(corrienteInicial, constantes.constanteTiempo, tiempoSeguro); // Se calculan las corrientes en el circuito en el tiempo seguro, incluyendo la corriente a través del inductor, la resistencia y la corriente dependiente.
-var voltaje = calcularVoltaje(resistencia, corrientes.resistencia); // Se calcula el voltaje en el circuito utilizando la ley de Ohm, multiplicando la resistencia por la corriente a través de la resistencia.
-var potencias = calcularPotencias(voltaje, corrientes); // Se calculan las potencias en el circuito utilizando la fórmula de potencia eléctrica, multiplicando el voltaje por las corrientes correspondientes.
-var energias = calcularEnergias(inductancia, corrienteInicial, constantes.constanteTiempo, tiempoSeguro); // Se calculan las energías almacenadas en el circuito en el tiempo seguro, incluyendo la energía inicial, la energía en el inductor, la energía en la resistencia y la energía dependiente.
+/*
+Evalua todas las magnitudes del circuito en un instante t >= 0 reutilizando
+las constantes ya calculadas.
+Parametros: resistencia (Ohms), inductancia (H), corrienteInicial (A),
+tiempo (s) y constantes ({resistenciaEquivalente, constanteTiempo, ...}).
+Retorna: registro completo con tiempo, constantes, corrientes, voltaje, potencias y energias.
+*/
+function evaluarInstanteConConstantes(resistencia, inductancia, corrienteInicial, tiempo, constantes) {
+var tiempoSeguro = Math.max(0, tiempo);
+var corrientes = calcularCorrientes(corrienteInicial, constantes.constanteTiempo, tiempoSeguro);
+var voltaje = calcularVoltaje(resistencia, corrientes.resistencia);
+var potencias = calcularPotencias(voltaje, corrientes);
+var energias = calcularEnergias(inductancia, corrienteInicial, constantes.constanteTiempo, tiempoSeguro);
 
-return { // bloque de retorno que contiene todos los valores calculados para el circuito en el tiempo seguro.
-tiempo: tiempoSeguro, 
+return {
+tiempo: tiempoSeguro,
 constantes: constantes,
 corrientes: corrientes,
 voltaje: voltaje,
@@ -73,20 +124,42 @@ energias: energias
 };
 }
 
-function simularHastaCincoTau(resistencia, inductancia, corrienteInicial, totalIntervalos) { // Esta función simula el comportamiento del circuito RL desde el tiempo cero hasta cinco veces la constante de tiempo, dividiendo el intervalo en un número especificado de puntos.
-var intervalos = totalIntervalos || 200; // Se establece el número de intervalos para la simulación, utilizando un valor predeterminado de 200 si no se proporciona un valor específico.
-var constantes = calcularConstanteDeTiempo(resistencia, inductancia); // Se calculan las constantes del circuito, incluyendo la resistencia equivalente, la constante de tiempo, el tiempo de establecimiento y el coeficiente de la ecuación diferencial.
-var puntos = []; // Se inicializa un arreglo vacío para almacenar los resultados de la simulación en cada intervalo de tiempo.
-
-for (var indice = 0; indice <= intervalos; indice += 1) { // Se itera desde cero hasta el número total de intervalos, calculando los resultados del circuito en cada punto de tiempo.
-var tiempoActual = (constantes.tiempoEstablecimiento * indice) / intervalos; // Se calcula el tiempo actual para el punto de simulación actual, dividiendo el tiempo de establecimiento en partes iguales según el número de intervalos.
-puntos.push(evaluarCircuito(resistencia, inductancia, corrienteInicial, tiempoActual)); // Se evalúa el circuito en el tiempo actual y se agrega el resultado al arreglo de puntos, almacenando todas las propiedades calculadas del circuito en ese instante de tiempo.
+/*
+Evalua todas las variables electricas del circuito para un instante dado t >= 0.
+Parametros: resistencia (Ohms), inductancia (H), corrienteInicial (A) y tiempo (s).
+Retorna: objeto completo con tiempo, constantes, corrientes, voltaje, potencias y energias.
+*/
+function evaluarCircuito(resistencia, inductancia, corrienteInicial, tiempo) {
+var constantes = calcularConstanteDeTiempo(resistencia, inductancia);
+return evaluarInstanteConConstantes(resistencia, inductancia, corrienteInicial, tiempo, constantes);
 }
 
-return puntos; // Se devuelve el arreglo de puntos que contiene los resultados de la simulación del circuito desde el tiempo cero hasta cinco veces la constante de tiempo, con todos los valores calculados para cada intervalo de tiempo.
+/*
+Genera la serie temporal uniforme desde t = 0 hasta t = 5*tau para graficar
+el transitorio completo, calculando las constantes del circuito una sola vez
+fuera del bucle de muestreo.
+Parametros: resistencia (Ohms), inductancia (H), corrienteInicial (A) y
+totalIntervalos (entero, 200 por defecto -> 201 muestras).
+Retorna: arreglo ordenado de evaluaciones completas desde 0 hasta 5*tau.
+*/
+function simularHastaCincoTau(resistencia, inductancia, corrienteInicial, totalIntervalos) {
+var intervalos = totalIntervalos || 200;
+var constantes = calcularConstanteDeTiempo(resistencia, inductancia);
+var puntos = [];
+
+for (var indice = 0; indice <= intervalos; indice += 1) {
+var tiempoActual = (constantes.tiempoEstablecimiento * indice) / intervalos;
+puntos.push(evaluarInstanteConConstantes(resistencia, inductancia, corrienteInicial, tiempoActual, constantes));
 }
 
-var modeloExportado = { // Se crea un objeto con todas las funciones del modelo matemático para ser exportado y utilizado en otros contextos.
+return puntos;
+}
+
+/*
+Expone la API publica del modelo matematico tanto en navegador global
+(window.modeloMatematicoRL) como en entornos CommonJS/Node (module.exports).
+*/
+var modeloExportado = {
 quitarCeroNegativo: quitarCeroNegativo,
 calcularConstanteDeTiempo: calcularConstanteDeTiempo,
 calcularCorrientes: calcularCorrientes,
@@ -97,9 +170,9 @@ evaluarCircuito: evaluarCircuito,
 simularHastaCincoTau: simularHastaCincoTau
 };
 
-if (typeof window !== "undefined") { // Si el entorno es un navegador web, se asigna el objeto al objeto global.
+if (typeof window !== "undefined") {
 window.modeloMatematicoRL = modeloExportado;
 }
-if (typeof module !== "undefined" && module.exports) { // Si el entorno es Node.js, se exporta el objeto.
+if (typeof module !== "undefined" && module.exports) {
 module.exports = modeloExportado;
 }

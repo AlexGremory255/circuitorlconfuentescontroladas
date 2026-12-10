@@ -86,12 +86,11 @@ return formatearNumero(cantidad, 4) + " " + estado.unidadInductancia;
 }
 
 function obtenerExponenteTexto(constanteTiempo, factorDos) {
-var divisor = factorDos ? constanteTiempo / 2 : constanteTiempo;
-var textoDivisor = formatearNumero(divisor, 4);
-if (textoDivisor === "1") {
-return "e^{-t}";
+var textoTau = formatearNumero(constanteTiempo, 4);
+if (factorDos) {
+return textoTau === "1" ? "e^{-2t}" : "e^{-2t/" + textoTau + "}";
 }
-return "e^{-t/" + textoDivisor + "}";
+return textoTau === "1" ? "e^{-t}" : "e^{-t/" + textoTau + "}";
 }
 
 function obtenerConfiguracionCampo(idCampo) {
@@ -262,10 +261,21 @@ return { tituloY: "Energía (J)", unidad: "J", datasets: series };
 
 function renderizarGrafica(constantes) {
 if (typeof window.Chart !== "function") {
+referencias.avisoSinGrafica.textContent = "La gráfica requiere Chart.js. Los cálculos algebraicos siguen disponibles.";
 referencias.avisoSinGrafica.classList.remove("oculto");
 return;
 }
+
+var hayElementosVisibles = estado.elementosVisibles.inductor
+|| estado.elementosVisibles.resistencia
+|| estado.elementosVisibles.dependiente;
+
+if (hayElementosVisibles) {
 referencias.avisoSinGrafica.classList.add("oculto");
+} else {
+referencias.avisoSinGrafica.textContent = "Activa al menos un elemento arriba para mostrar su curva.";
+referencias.avisoSinGrafica.classList.remove("oculto");
+}
 
 var muestras = modelo.simularHastaCincoTau(
 estado.resistencia,
@@ -414,6 +424,15 @@ var textoCincoTau = formatearNumero(constantes.tiempoEstablecimiento, 4);
 var textoCoef = formatearNumero(constantes.coeficienteEcuacion, 4);
 var expTau = obtenerExponenteTexto(constantes.constanteTiempo, false);
 var expDosTau = obtenerExponenteTexto(constantes.constanteTiempo, true);
+var esCeroInicial = estado.corrienteInicial === 0;
+var prefijoTau = textoTau === "1" ? "" : textoTau + "\\,";
+var prefijoCoef = textoCoef === "1" ? "" : textoCoef + "\\,";
+var ecuacionInductor = textoL === "1"
+? "v_L = 1\\,\\frac{di_L}{dt} = \\frac{di_L}{dt} \\quad (1), \\qquad v_L = v_R = v"
+: "v_L = " + textoL + "\\,\\frac{di_L}{dt} \\quad (1), \\qquad v_L = v_R = v";
+var ecuacionOhm = textoR === "3"
+? "i_R = \\frac{v_L}{3} \\implies \\frac{3}{3}\\,v_L + i_L = 0 \\implies v_L + i_L = 0 \\quad (2)"
+: "i_R = \\frac{v_L}{" + textoR + "} \\implies \\frac{3}{" + textoR + "}\\,v_L + i_L = 0 \\quad (2)";
 var enCero = modelo.evaluarCircuito(
 estado.resistencia,
 estado.inductancia,
@@ -421,53 +440,35 @@ estado.corrienteInicial,
 0
 );
 
-return [
-{
-numero: 1,
-titulo: "Relaciones en paralelo, LCK y Ley de Ohm",
-nota: "Con R = " + textoR + " \u03A9 y L = " + obtenerTextoInductancia() + ", las tres ramas comparten el mismo voltaje:",
+var etapa3 = esCeroInicial
+? {
+numero: 3,
+titulo: "Solución por variables separables",
+nota: "Con condición inicial i<sub>L</sub>(0) = 0 A no hay energía magnética almacenada y el circuito permanece en equilibrio:",
 bloques: [
 {
-etiqueta: "Voltaje en el inductor y conexión en paralelo",
+etiqueta: "Solución trivial homogénea",
 lineas: [
-"v_L = " + textoL + "\\,\\frac{di_L}{dt} \\quad (1), \\qquad v_L = v_R = v"
+"i_L(0) = 0\\text{ A} \\implies \\frac{di_L}{dt} = 0"
 ]
 },
 {
-etiqueta: "Ley de Corrientes de Kirchhoff (LCK)",
+etiqueta: "Resistencia equivalente y constante de tiempo",
 lineas: [
-"i_R + 2i_R + i_L = 0 \\implies 3i_R + i_L = 0"
+"R_{eq} = \\frac{" + textoR + "}{3} = " + textoReq + "\\,\\Omega",
+"\\tau = \\frac{3(" + textoL + ")}{" + textoR + "} = " + textoTau + "\\text{ s}, \\qquad 5\\tau = " + textoCincoTau + "\\text{ s}"
 ]
 },
 {
-etiqueta: "Ley de Ohm en la resistencia",
-lineas: [
-"i_R = \\frac{v_L}{" + textoR + "} \\implies \\frac{3}{" + textoR + "}\\,v_L + i_L = 0 \\quad (2)"
-]
-}
-]
-},
-{
-numero: 2,
-titulo: "Ecuación diferencial de primer orden",
-nota: "Se sustituye (1) en (2) para dejar la ecuación en términos de i<sub>L</sub>(t) con t \u2265 0:",
-bloques: [
-{
-etiqueta: "Sustitución de v<sub>L</sub>",
-lineas: [
-"\\frac{3}{" + textoR + "}\\left(" + textoL + "\\,\\frac{di_L}{dt}\\right) + i_L = 0 \\implies " + textoTau + "\\,\\frac{di_L}{dt} + i_L = 0"
-]
-},
-{
-etiqueta: "Forma estándar homogénea",
+etiqueta: "Corriente del inductor para todo t \u2265 0",
 destacado: true,
 lineas: [
-"\\frac{di_L}{dt} + " + textoCoef + "\\,i_L = 0"
+"i_L(t) = 0\\text{ A}"
 ]
 }
 ]
-},
-{
+}
+: {
 numero: 3,
 titulo: "Solución por variables separables",
 nota: "Se integra respecto al tiempo y se evalúa la condición inicial i<sub>L</sub>(0) = " + textoI0 + " A:",
@@ -475,7 +476,7 @@ bloques: [
 {
 etiqueta: "Separación e integración",
 lineas: [
-"\\int \\frac{di_L}{i_L} = -\\int " + textoCoef + "\\,dt \\implies \\ln|i_L| = -" + textoCoef + "\\,t + K"
+"\\int \\frac{di_L}{i_L} = -\\int " + prefijoCoef + "dt \\implies \\ln|i_L| = -" + prefijoCoef + "t + K"
 ]
 },
 {
@@ -493,8 +494,30 @@ lineas: [
 ]
 }
 ]
+};
+
+var etapa4 = esCeroInicial
+? {
+numero: 4,
+titulo: "Corrientes de rama y voltaje común",
+nota: "De 3i<sub>R</sub> + i<sub>L</sub> = 0 y la Ley de Ohm se obtienen directamente i<sub>R</sub>(t), 2i<sub>R</sub>(t) y v(t):",
+bloques: [
+{
+etiqueta: "Corriente en la resistencia y en la fuente controlada",
+lineas: [
+"i_R(t) = 0\\text{ A}, \\qquad 2i_R(t) = 0\\text{ A}"
+]
 },
 {
+etiqueta: "Voltaje común en paralelo",
+destacado: true,
+lineas: [
+"v(t) = 0\\text{ V}"
+]
+}
+]
+}
+: {
 numero: 4,
 titulo: "Corrientes de rama y voltaje común",
 nota: "De 3i<sub>R</sub> + i<sub>L</sub> = 0 y la Ley de Ohm se obtienen directamente i<sub>R</sub>(t), 2i<sub>R</sub>(t) y v(t):",
@@ -514,8 +537,36 @@ lineas: [
 ]
 }
 ]
+};
+
+var etapa5 = esCeroInicial
+? {
+numero: 5,
+titulo: "Potencias y conservación de energía",
+nota: "Sin corriente inicial ni energía almacenada, todas las potencias y energías permanecen en cero:",
+bloques: [
+{
+etiqueta: "Potencias instantáneas (p = v \u00B7 i)",
+lineas: [
+"p_L(t) = 0\\text{ W}, \\qquad p_R(t) = 0\\text{ W}, \\qquad p_{\\text{dep}}(t) = 0\\text{ W}"
+]
 },
 {
+etiqueta: "Energía magnética inicial",
+lineas: [
+"W_0 = \\frac{1}{2}(" + textoL + ")(0)^2 = 0\\text{ J}"
+]
+},
+{
+etiqueta: "Distribución de energía en el tiempo",
+destacado: true,
+lineas: [
+"w_L(t) = 0\\text{ J}, \\qquad w_R(t) = 0\\text{ J}, \\qquad w_{\\text{dep}}(t) = 0\\text{ J}"
+]
+}
+]
+}
+: {
 numero: 5,
 titulo: "Potencias y conservación de energía",
 nota: "Bajo convención pasiva (p < 0 entrega, p > 0 absorbe), R disipa 1/3 de W<sub>0</sub> y 2i<sub>R</sub> absorbe 2/3:",
@@ -544,7 +595,53 @@ lineas: [
 ]
 }
 ]
+};
+
+return [
+{
+numero: 1,
+titulo: "Relaciones en paralelo, LCK y Ley de Ohm",
+nota: "Con R = " + textoR + " \u03A9 y L = " + obtenerTextoInductancia() + ", las tres ramas comparten el mismo voltaje:",
+bloques: [
+{
+etiqueta: "Voltaje en el inductor y conexión en paralelo",
+lineas: [ecuacionInductor]
+},
+{
+etiqueta: "Ley de Corrientes de Kirchhoff (LCK)",
+lineas: [
+"i_R + 2i_R + i_L = 0 \\implies 3i_R + i_L = 0"
+]
+},
+{
+etiqueta: "Ley de Ohm en la resistencia",
+lineas: [ecuacionOhm]
 }
+]
+},
+{
+numero: 2,
+titulo: "Ecuación diferencial de primer orden",
+nota: "Se sustituye (1) en (2) para dejar la ecuación en términos de i<sub>L</sub>(t) con t \u2265 0:",
+bloques: [
+{
+etiqueta: "Sustitución de v<sub>L</sub>",
+lineas: [
+"\\frac{3}{" + textoR + "}\\left(" + textoL + "\\,\\frac{di_L}{dt}\\right) + i_L = 0 \\implies " + prefijoTau + "\\frac{di_L}{dt} + i_L = 0"
+]
+},
+{
+etiqueta: "Forma estándar homogénea",
+destacado: true,
+lineas: [
+"\\frac{di_L}{dt} + " + prefijoCoef + "i_L = 0"
+]
+}
+]
+},
+etapa3,
+etapa4,
+etapa5
 ];
 }
 
@@ -795,11 +892,35 @@ renderizarDesarrollo(constantes);
 referencias.contenedorEtapas.scrollTop = 0;
 });
 
-referencias.botonesEtapa.forEach(function (boton) {
+referencias.botonesEtapa.forEach(function (boton, indice) {
 boton.addEventListener("click", function () {
 estado.etapaActiva = Number(boton.dataset.etapa) || 0;
 var constantes = modelo.calcularConstanteDeTiempo(estado.resistencia, estado.inductancia);
 renderizarDesarrollo(constantes);
+referencias.contenedorEtapas.scrollTop = 0;
+});
+
+boton.addEventListener("keydown", function (evento) {
+var total = referencias.botonesEtapa.length;
+var siguienteIndice = null;
+if (evento.key === "ArrowRight") {
+siguienteIndice = (indice + 1) % total;
+} else if (evento.key === "ArrowLeft") {
+siguienteIndice = (indice - 1 + total) % total;
+} else if (evento.key === "Home") {
+siguienteIndice = 0;
+} else if (evento.key === "End") {
+siguienteIndice = total - 1;
+}
+if (siguienteIndice === null) {
+return;
+}
+evento.preventDefault();
+var destino = referencias.botonesEtapa[siguienteIndice];
+estado.etapaActiva = Number(destino.dataset.etapa) || 0;
+var constantes = modelo.calcularConstanteDeTiempo(estado.resistencia, estado.inductancia);
+renderizarDesarrollo(constantes);
+destino.focus();
 referencias.contenedorEtapas.scrollTop = 0;
 });
 });
