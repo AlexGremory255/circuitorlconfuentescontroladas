@@ -1,0 +1,835 @@
+:root {
+--fondoExterior: #EAEFF5;
+--panel: #FFFFFF;
+--pozo: #F2F5F9;
+--campo: #FFFFFF;
+--bordeSutil: #D9E2EC;
+--bordeFuerte: #BCCCDC;
+--textoPrincipal: #0F172A;
+--textoSecundario: #475569;
+--textoSuave: #64748B;
+--acento: #0284C7;
+--acentoOscuro: #0369A1;
+--acentoSuave: #E0F2FE;
+--colorInductor: #0284C7;
+--colorResistencia: #D97706;
+--colorDependiente: #E11D48;
+--sombraPanel: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 26px -14px rgba(15, 23, 42, 0.14);
+--sombraFicha: 0 1px 3px rgba(15, 23, 42, 0.1);
+--sombraPozo: inset 0 1px 2px rgba(15, 23, 42, 0.07);
+}
+
+*, *::before, *::after {
+box-sizing: border-box;
+}
+
+html, body {
+margin: 0;
+padding: 0;
+background-color: var(--fondoExterior);
+color: var(--textoPrincipal);
+font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+font-size: clamp(13.5px, 0.45vw + 9px, 15.5px);
+line-height: 1.45;
+-webkit-font-smoothing: antialiased;
+}
+
+.visualmenteOculto {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+border: 0;
+}
+
+.oculto {
+display: none !important;
+}
+
+:focus-visible {
+outline: 2px solid var(--acento);
+outline-offset: 2px;
+}
+
+.aplicacion {
+max-inline-size: 1480px;
+margin-inline: auto;
+padding: clamp(10px, 1.1vw, 18px);
+display: flex;
+flex-direction: column;
+gap: clamp(10px, 1vw, 14px);
+block-size: 100dvh;
+min-block-size: 620px;
+}
+
+.cabecera {
+background-color: var(--panel);
+border: 1px solid var(--bordeSutil);
+border-radius: 14px;
+box-shadow: var(--sombraPanel);
+padding: 9px 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+flex-wrap: wrap;
+}
+
+.marcaTitulo {
+display: flex;
+align-items: center;
+gap: 11px;
+min-width: 0;
+}
+
+.iconoMarca {
+width: 34px;
+height: 34px;
+border-radius: 9px;
+background-color: var(--acentoSuave);
+color: var(--acentoOscuro);
+border: 1px solid #BAE6FD;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.textoTitulo {
+display: flex;
+align-items: baseline;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.tituloPrincipal {
+margin: 0;
+font-size: clamp(1rem, 1.1vw + 0.4rem, 1.2rem);
+font-weight: 700;
+color: var(--textoPrincipal);
+}
+
+.subtituloPrincipal {
+font-size: 0.85rem;
+color: var(--textoSecundario);
+font-weight: 500;
+}
+
+.zonaCabeceraDerecha {
+display: flex;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.resumenCabecera {
+margin: 0;
+display: flex;
+align-items: center;
+gap: 6px;
+background-color: var(--pozo);
+border: 1px solid var(--bordeSutil);
+border-radius: 10px;
+padding: 3px;
+box-shadow: var(--sombraPozo);
+}
+
+.datoCabecera {
+display: flex;
+align-items: baseline;
+gap: 6px;
+padding: 4px 10px;
+background-color: var(--panel);
+border-radius: 7px;
+box-shadow: var(--sombraFicha);
+}
+
+.datoCabecera dt {
+margin: 0;
+font-size: 0.78rem;
+font-weight: 600;
+color: var(--textoSecundario);
+}
+
+.datoCabecera dd {
+margin: 0;
+font-size: 0.86rem;
+font-weight: 700;
+color: var(--acentoOscuro);
+font-variant-numeric: tabular-nums;
+}
+
+.botonReiniciar, .botonAlternar, .botonNavEtapa {
+appearance: none;
+font: inherit;
+font-size: 0.82rem;
+font-weight: 600;
+border-radius: 9px;
+border: 1px solid var(--bordeFuerte);
+background-color: var(--panel);
+color: var(--textoPrincipal);
+padding: 6px 12px;
+cursor: pointer;
+box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.botonReiniciar:hover, .botonAlternar:hover, .botonNavEtapa:hover:not(:disabled) {
+background-color: var(--pozo);
+border-color: var(--textoSuave);
+}
+
+.botonAlternar[aria-pressed="true"] {
+background-color: var(--acentoSuave);
+border-color: var(--acento);
+color: var(--acentoOscuro);
+}
+
+.mesa {
+flex: 1;
+min-block-size: 0;
+display: grid;
+grid-template-columns: minmax(470px, 1.15fr) minmax(390px, 0.85fr);
+grid-template-rows: auto minmax(220px, 1fr);
+grid-template-areas: "circuito pasos" "grafica pasos";
+gap: clamp(10px, 1vw, 14px);
+}
+
+.panel {
+background-color: var(--panel);
+border: 1px solid var(--bordeSutil);
+border-radius: 14px;
+box-shadow: var(--sombraPanel);
+display: flex;
+flex-direction: column;
+min-block-size: 0;
+overflow: hidden;
+}
+
+.panelCircuito {
+grid-area: circuito;
+}
+
+.panelGrafica {
+grid-area: grafica;
+}
+
+.panelPasos {
+grid-area: pasos;
+}
+
+.encabezadoPanel {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 9px 15px;
+border-bottom: 1px solid var(--bordeSutil);
+background-color: #FAFBFD;
+flex-wrap: wrap;
+}
+
+.tituloPanel {
+margin: 0;
+font-size: 0.94rem;
+font-weight: 700;
+color: var(--textoPrincipal);
+}
+
+.cuerpoCircuito {
+display: grid;
+grid-template-columns: minmax(0, 1.35fr) minmax(205px, 0.9fr);
+gap: 14px;
+padding: 12px 15px;
+align-items: center;
+min-block-size: 0;
+}
+
+.cajaDiagrama {
+background-color: var(--pozo);
+border: 1px solid var(--bordeSutil);
+border-radius: 12px;
+box-shadow: var(--sombraPozo);
+padding: 8px 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+min-block-size: 0;
+}
+
+.svgCircuito {
+display: block;
+width: 100%;
+max-inline-size: 390px;
+height: auto;
+max-block-size: 225px;
+}
+
+.trazoCable {
+stroke: #1E293B;
+stroke-width: 2.2;
+stroke-linecap: round;
+stroke-linejoin: round;
+fill: none;
+}
+
+.puntoNodo {
+fill: #0F172A;
+}
+
+.trazoComponente {
+stroke: #0F172A;
+stroke-width: 2.3;
+stroke-linecap: round;
+stroke-linejoin: round;
+fill: none;
+}
+
+.trazoRombo {
+stroke: #0F172A;
+stroke-width: 2.2;
+stroke-linejoin: round;
+fill: #FFFFFF;
+}
+
+.flechaInterna {
+stroke: #0F172A;
+stroke-width: 2;
+stroke-linecap: round;
+}
+
+.puntaInterna {
+fill: #0F172A;
+}
+
+.flechaCorriente {
+stroke: var(--acento);
+stroke-width: 1.9;
+stroke-linecap: round;
+}
+
+.puntaFlecha {
+fill: var(--acento);
+}
+
+.etiquetaCorriente {
+fill: var(--acentoOscuro);
+font-size: 15px;
+font-weight: 600;
+font-style: italic;
+}
+
+.etiquetaComponente, .etiquetaDependiente, .etiquetaVoltaje, .signoPolaridad {
+fill: #0F172A;
+font-size: 15px;
+font-weight: 600;
+}
+
+.etiquetaComponente, .etiquetaDependiente, .etiquetaVoltaje {
+font-style: italic;
+}
+
+.etiquetaValor {
+fill: var(--acentoOscuro);
+font-size: 13px;
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+}
+
+.grupoValoresSvg.oculto {
+display: none;
+}
+
+.panelControles {
+display: flex;
+flex-direction: column;
+gap: 8px;
+min-width: 0;
+}
+
+.controlParametro {
+background-color: var(--pozo);
+border: 1px solid var(--bordeSutil);
+border-radius: 10px;
+padding: 7px 9px;
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+
+.filaEtiqueta {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+
+.nombreParametro {
+font-size: 0.82rem;
+font-weight: 600;
+color: var(--textoPrincipal);
+}
+
+.unidadParametro {
+font-size: 0.78rem;
+font-weight: 600;
+color: var(--textoSecundario);
+}
+
+.grupoRadioUnidad {
+display: inline-flex;
+background-color: var(--panel);
+border: 1px solid var(--bordeSutil);
+border-radius: 7px;
+padding: 2px;
+gap: 2px;
+}
+
+.etiquetaUnidad {
+font-size: 0.74rem;
+font-weight: 700;
+color: var(--textoSecundario);
+padding: 2px 7px;
+border-radius: 5px;
+cursor: pointer;
+user-select: none;
+transition: background-color 140ms ease, color 140ms ease;
+}
+
+.grupoRadioUnidad input:checked + .etiquetaUnidad {
+background-color: var(--acento);
+color: #FFFFFF;
+}
+
+.grupoRadioUnidad input:focus-visible + .etiquetaUnidad {
+outline: 2px solid var(--acento);
+outline-offset: 1px;
+}
+
+.cajaStepper {
+display: grid;
+grid-template-columns: 30px minmax(0, 1fr) 30px;
+gap: 4px;
+align-items: center;
+background-color: var(--campo);
+border: 1px solid var(--bordeSutil);
+border-radius: 8px;
+padding: 2px;
+box-shadow: var(--sombraPozo);
+}
+
+.botonPaso {
+appearance: none;
+height: 28px;
+border: 0;
+border-radius: 6px;
+background-color: var(--pozo);
+color: var(--textoPrincipal);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: background-color 140ms ease, color 140ms ease;
+}
+
+.botonPaso:hover {
+background-color: var(--acentoSuave);
+color: var(--acentoOscuro);
+}
+
+.campoNumero {
+width: 100%;
+min-width: 0;
+border: 0;
+background: transparent;
+text-align: center;
+font: inherit;
+font-size: 0.9rem;
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+color: var(--textoPrincipal);
+padding: 2px 4px;
+appearance: textfield;
+-moz-appearance: textfield;
+}
+
+.campoNumero::-webkit-inner-spin-button,
+.campoNumero::-webkit-outer-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+
+.barraMagnitudes {
+display: inline-flex;
+align-items: center;
+gap: 2px;
+background-color: var(--pozo);
+border: 1px solid var(--bordeSutil);
+border-radius: 10px;
+padding: 3px;
+box-shadow: var(--sombraPozo);
+overflow-x: auto;
+max-width: 100%;
+}
+
+.botonMagnitud {
+appearance: none;
+position: relative;
+border: 0;
+border-radius: 7px;
+background: transparent;
+color: var(--textoSecundario);
+font: inherit;
+font-size: 0.8rem;
+font-weight: 600;
+padding: 5px 11px;
+cursor: pointer;
+white-space: nowrap;
+transition: background-color 140ms ease, color 140ms ease;
+}
+
+.botonMagnitud:hover {
+color: var(--textoPrincipal);
+}
+
+.botonMagnitud[aria-selected="true"] {
+background-color: var(--panel);
+color: var(--acentoOscuro);
+box-shadow: var(--sombraFicha);
+}
+
+.botonMagnitud[aria-selected="true"]::after {
+content: "";
+position: absolute;
+left: 8px;
+right: 8px;
+bottom: 2px;
+border-block-end: 2px solid var(--acento);
+}
+
+.barraFiltros {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 7px;
+padding: 7px 15px;
+border-bottom: 1px solid var(--bordeSutil);
+background-color: var(--panel);
+}
+
+.tituloFiltros {
+font-size: 0.78rem;
+font-weight: 600;
+color: var(--textoSecundario);
+margin-inline-end: 2px;
+}
+
+.chipElemento {
+appearance: none;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font: inherit;
+font-size: 0.78rem;
+font-weight: 600;
+padding: 4px 10px;
+border-radius: 999px;
+border: 1px solid var(--bordeFuerte);
+background-color: var(--panel);
+color: var(--textoPrincipal);
+cursor: pointer;
+box-shadow: var(--sombraFicha);
+transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.chipElemento[aria-pressed="false"] {
+background-color: var(--pozo);
+border-style: dashed;
+border-color: var(--bordeFuerte);
+color: var(--textoSuave);
+box-shadow: none;
+}
+
+.chipElemento[aria-pressed="false"] .muestraColor {
+opacity: 0.35;
+}
+
+.muestraColor {
+width: 14px;
+height: 3px;
+border-radius: 2px;
+flex-shrink: 0;
+}
+
+.muestraColor.colorInductor {
+background-color: var(--colorInductor);
+}
+
+.muestraColor.colorResistencia {
+background-color: var(--colorResistencia);
+}
+
+.muestraColor.colorDependiente {
+background-color: var(--colorDependiente);
+}
+
+.marcoGrafica {
+flex: 1;
+min-block-size: 0;
+padding: 10px 14px 12px;
+display: flex;
+}
+
+.contenedorCanvas {
+position: relative;
+flex: 1;
+min-block-size: 165px;
+background-color: #FAFBFD;
+border: 1px solid var(--bordeSutil);
+border-radius: 10px;
+overflow: hidden;
+}
+
+#lienzoGrafica {
+display: block;
+width: 100%;
+height: 100%;
+}
+
+.avisoSinGrafica {
+position: absolute;
+inset: 0;
+margin: 0;
+padding: 20px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+color: var(--textoSecundario);
+font-size: 0.88rem;
+background-color: #FAFBFD;
+}
+
+.accionesPasos {
+display: flex;
+align-items: center;
+gap: 6px;
+flex-wrap: wrap;
+}
+
+.barraEtapas {
+display: flex;
+align-items: center;
+gap: 5px;
+padding: 8px 14px;
+background-color: var(--pozo);
+border-bottom: 1px solid var(--bordeSutil);
+overflow-x: auto;
+flex-shrink: 0;
+}
+
+.botonEtapa {
+appearance: none;
+border: 1px solid transparent;
+border-radius: 8px;
+background: transparent;
+color: var(--textoSecundario);
+font: inherit;
+font-size: 0.78rem;
+font-weight: 600;
+padding: 5px 9px;
+white-space: nowrap;
+cursor: pointer;
+transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.botonEtapa:hover {
+color: var(--textoPrincipal);
+background-color: rgba(255, 255, 255, 0.65);
+}
+
+.botonEtapa[aria-current="step"] {
+background-color: var(--panel);
+border-color: var(--bordeSutil);
+color: var(--acentoOscuro);
+box-shadow: var(--sombraFicha);
+}
+
+.cuerpoPasos {
+flex: 1;
+min-block-size: 0;
+overflow-y: auto;
+scrollbar-gutter: stable;
+overscroll-behavior: contain;
+padding: 13px 15px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.tarjetaEtapa {
+background-color: var(--pozo);
+border: 1px solid var(--bordeSutil);
+border-radius: 12px;
+padding: 12px 14px;
+display: flex;
+flex-direction: column;
+gap: 9px;
+}
+
+.encabezadoEtapa {
+display: flex;
+align-items: baseline;
+gap: 8px;
+}
+
+.numeroEtapa {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 22px;
+height: 22px;
+border-radius: 999px;
+background-color: var(--acento);
+color: #FFFFFF;
+font-size: 0.75rem;
+font-weight: 700;
+flex-shrink: 0;
+}
+
+.tituloEtapa {
+margin: 0;
+font-size: 0.92rem;
+font-weight: 700;
+color: var(--textoPrincipal);
+}
+
+.notaEtapa {
+margin: 0;
+font-size: 0.84rem;
+color: var(--textoSecundario);
+}
+
+.bloqueFormula {
+background-color: var(--panel);
+border: 1px solid var(--bordeSutil);
+border-radius: 9px;
+padding: 8px 12px;
+overflow-x: auto;
+overflow-y: hidden;
+}
+
+.bloqueFormulaDestacado {
+border-left: 3px solid var(--acento);
+background-color: #F8FCFF;
+}
+
+.cajaSustitucion {
+background-color: var(--acentoSuave);
+border: 1px solid #BAE6FD;
+border-radius: 9px;
+padding: 8px 12px;
+overflow-x: auto;
+overflow-y: hidden;
+}
+
+.etiquetaBloque {
+display: block;
+font-size: 0.76rem;
+font-weight: 700;
+color: var(--textoSecundario);
+margin-bottom: 3px;
+}
+
+.pieEtapas {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 9px 15px;
+border-top: 1px solid var(--bordeSutil);
+background-color: #FAFBFD;
+flex-shrink: 0;
+}
+
+.indicadorEtapa {
+font-size: 0.8rem;
+font-weight: 600;
+color: var(--textoSecundario);
+font-variant-numeric: tabular-nums;
+}
+
+.botonNavEtapa:disabled {
+opacity: 0.45;
+cursor: not-allowed;
+box-shadow: none;
+}
+
+.katex-display {
+margin: 0.25em 0 !important;
+text-align: left !important;
+overflow-x: auto;
+overflow-y: hidden;
+}
+
+.katex-display > .katex {
+text-align: left !important;
+}
+
+.respaldoFormula {
+font-family: "Cambria Math", Georgia, serif;
+font-size: 0.94rem;
+color: var(--textoPrincipal);
+white-space: pre-wrap;
+}
+
+@media (max-width: 1100px) {
+.aplicacion {
+block-size: auto;
+min-block-size: 100dvh;
+}
+
+.mesa {
+grid-template-columns: 1fr;
+grid-template-rows: auto auto auto;
+grid-template-areas: "circuito" "grafica" "pasos";
+}
+
+.contenedorCanvas {
+min-block-size: 280px;
+}
+
+.panelPasos {
+max-block-size: 620px;
+}
+}
+
+@media (max-width: 680px) {
+.cuerpoCircuito {
+grid-template-columns: 1fr;
+}
+
+.cabecera {
+padding: 10px 12px;
+}
+
+.resumenCabecera {
+width: 100%;
+justify-content: space-between;
+}
+
+.datoCabecera {
+flex: 1;
+justify-content: center;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+transition-duration: 0.01ms !important;
+}
+}
