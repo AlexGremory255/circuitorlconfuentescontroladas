@@ -25,7 +25,6 @@ resistencia: true,
 dependiente: true
 },
 mostrarValoresDiagrama: true,
-mostrarValoresPasos: true,
 etapaActiva: 0,
 verTodoPasos: false
 };
@@ -37,9 +36,6 @@ numeroL: document.getElementById("numeroL"),
 numeroI0: document.getElementById("numeroI0"),
 unidadH: document.getElementById("unidadH"),
 unidadMh: document.getElementById("unidadMh"),
-valorReq: document.getElementById("valorReq"),
-valorTau: document.getElementById("valorTau"),
-valorCincoTau: document.getElementById("valorCincoTau"),
 botonReiniciar: document.getElementById("botonReiniciar"),
 botonValoresDiagrama: document.getElementById("botonValoresDiagrama"),
 grupoValoresSvg: document.getElementById("grupoValoresSvg"),
@@ -48,7 +44,6 @@ svgValorL: document.getElementById("svgValorL"),
 svgNumeroI0: document.getElementById("svgNumeroI0"),
 lienzoGrafica: document.getElementById("lienzoGrafica"),
 avisoSinGrafica: document.getElementById("avisoSinGrafica"),
-botonValoresPasos: document.getElementById("botonValoresPasos"),
 botonVerTodo: document.getElementById("botonVerTodo"),
 navegacionEtapas: document.getElementById("navegacionEtapas"),
 contenedorEtapas: document.getElementById("contenedorEtapas"),
@@ -161,11 +156,7 @@ sincronizarCamposEntrada();
 actualizarTodo();
 }
 
-function actualizarCabeceraYDiagrama(constantes) {
-referencias.valorReq.textContent = formatearNumero(constantes.resistenciaEquivalente, 3) + " \u03A9";
-referencias.valorTau.textContent = formatearNumero(constantes.constanteTiempo, 3) + " s";
-referencias.valorCincoTau.textContent = formatearNumero(constantes.tiempoEstablecimiento, 3) + " s";
-
+function actualizarDiagrama() {
 referencias.svgValorR.textContent = formatearNumero(estado.resistencia, 3) + " \u03A9";
 referencias.svgValorL.textContent = obtenerTextoInductancia();
 referencias.svgNumeroI0.textContent = formatearNumero(estado.corrienteInicial, 3);
@@ -416,8 +407,10 @@ function construirEtapasDesarrollo(constantes) {
 var textoR = formatearNumero(estado.resistencia, 4);
 var textoL = formatearNumero(estado.inductancia, 4);
 var textoI0 = formatearNumero(estado.corrienteInicial, 4);
+var textoI0Par = estado.corrienteInicial < 0 ? "(" + textoI0 + ")" : textoI0;
 var textoReq = formatearNumero(constantes.resistenciaEquivalente, 4);
 var textoTau = formatearNumero(constantes.constanteTiempo, 4);
+var textoCincoTau = formatearNumero(constantes.tiempoEstablecimiento, 4);
 var textoCoef = formatearNumero(constantes.coeficienteEcuacion, 4);
 var expTau = obtenerExponenteTexto(constantes.constanteTiempo, false);
 var expDosTau = obtenerExponenteTexto(constantes.constanteTiempo, true);
@@ -431,12 +424,12 @@ estado.corrienteInicial,
 return [
 {
 numero: 1,
-titulo: "Relaciones del circuito, LCK y Ley de Ohm",
-nota: "Los tres elementos comparten el nodo superior y la referencia inferior a tierra.",
+titulo: "Relaciones en paralelo, LCK y Ley de Ohm",
+nota: "Con R = " + textoR + " \u03A9 y L = " + obtenerTextoInductancia() + ", las tres ramas comparten el mismo voltaje:",
 bloques: [
 {
-etiqueta: "Relación del inductor y ramas en paralelo",
-latex: "v_L = L\\frac{di_L}{dt} \\quad (1), \\qquad v_L = v_R = v"
+etiqueta: "Voltaje en el inductor y conexión en paralelo",
+latex: "v_L = " + textoL + "\\,\\frac{di_L}{dt} \\quad (1), \\qquad v_L = v_R = v"
 },
 {
 etiqueta: "Ley de Corrientes de Kirchhoff (LCK)",
@@ -444,76 +437,81 @@ latex: "i_R + 2i_R + i_L = 0 \\implies 3i_R + i_L = 0"
 },
 {
 etiqueta: "Ley de Ohm en la resistencia",
-latex: "i_R = \\frac{v_R}{R} = \\frac{v_L}{R} \\implies 3\\frac{v_L}{R} + i_L = 0 \\quad (2)"
+latex: "i_R = \\frac{v_L}{" + textoR + "} \\implies \\frac{3}{" + textoR + "}\\,v_L + i_L = 0 \\quad (2)"
 }
-],
-sustitucion: "R = " + textoR + "\\,\\Omega \\implies i_R = \\frac{v_L}{" + textoR + "}, \\qquad 3\\frac{v_L}{" + textoR + "} + i_L = 0"
+]
 },
 {
 numero: 2,
 titulo: "Ecuación diferencial de primer orden",
-nota: "Al sustituir (1) en (2) queda una ecuación diferencial homogénea para i_L(t) con t \u2265 0.",
+nota: "Se sustituye (1) en (2) para dejar la ecuación en términos de i_L(t) con t \u2265 0:",
 bloques: [
 {
 etiqueta: "Sustitución de v_L",
-latex: "\\frac{3}{R}\\left(L\\frac{di_L}{dt}\\right) + i_L = 0 \\implies \\frac{3L}{R}\\frac{di_L}{dt} + i_L = 0"
+latex: "\\frac{3}{" + textoR + "}\\left(" + textoL + "\\,\\frac{di_L}{dt}\\right) + i_L = 0 \\implies " + textoTau + "\\,\\frac{di_L}{dt} + i_L = 0"
 },
 {
 etiqueta: "Forma estándar homogénea",
 destacado: true,
-latex: "\\frac{di_L}{dt} + \\frac{R}{3L}i_L = 0"
+latex: "\\frac{di_L}{dt} + " + textoCoef + "\\,i_L = 0"
 }
-],
-sustitucion: "\\frac{R}{3L} = \\frac{" + textoR + "}{3(" + textoL + ")} = " + textoCoef + "\\text{ s}^{-1}, \\qquad \\frac{di_L}{dt} + " + textoCoef + "\\,i_L = 0"
+]
 },
 {
 numero: 3,
 titulo: "Solución por variables separables",
-nota: "Se integra respecto al tiempo y se determina la constante A con la condición inicial i_L(0).",
+nota: "Se integra respecto al tiempo y se evalúa la condición inicial i_L(0) = " + textoI0 + " A:",
 bloques: [
 {
 etiqueta: "Separación e integración",
-latex: "\\int \\frac{di_L}{i_L} = -\\int \\frac{R}{3L}dt \\implies \\ln|i_L| = -\\frac{R}{3L}t + K"
+latex: "\\int \\frac{di_L}{i_L} = -\\int " + textoCoef + "\\,dt \\implies \\ln|i_L| = -" + textoCoef + "\\,t + K"
 },
 {
-etiqueta: "Constante de tiempo y condición inicial",
+etiqueta: "Resistencia equivalente y constante de tiempo",
+latex: "R_{eq} = \\frac{" + textoR + "}{3} = " + textoReq + "\\,\\Omega, \\qquad \\tau = \\frac{3(" + textoL + ")}{" + textoR + "} = " + textoTau + "\\text{ s}, \\qquad 5\\tau = " + textoCincoTau + "\\text{ s}"
+},
+{
+etiqueta: "Evaluación en t = 0 y corriente del inductor",
 destacado: true,
-latex: "i_L(t) = A e^{-t/\\tau}, \\quad \\tau = \\frac{3L}{R}, \\quad i_L(0) = A \\implies i_L(t) = i_0 e^{-t/\\tau}"
+latex: "i_L(0) = A\\,e^{0} = " + textoI0 + " \\implies i_L(t) = " + textoI0 + "\\," + expTau + "\\text{ A}"
 }
-],
-sustitucion: "R_{eq} = \\frac{R}{3} = " + textoReq + "\\,\\Omega, \\quad \\tau = \\frac{3(" + textoL + ")}{" + textoR + "} = " + textoTau + "\\text{ s}, \\quad i_L(t) = " + textoI0 + "\\," + expTau + "\\text{ A}"
+]
 },
 {
 numero: 4,
 titulo: "Corrientes de rama y voltaje común",
-nota: "De la LCK y la Ley de Ohm se calculan directamente i_R(t), 2i_R(t) y v(t).",
+nota: "De 3i_R + i_L = 0 y la Ley de Ohm se obtienen directamente i_R(t), 2i_R(t) y v(t):",
 bloques: [
 {
-etiqueta: "Corrientes de la resistencia y fuente controlada",
-latex: "i_R(t) = -\\frac{i_0}{3}e^{-t/\\tau}, \\qquad 2i_R(t) = -\\frac{2i_0}{3}e^{-t/\\tau}"
+etiqueta: "Corriente en la resistencia y en la fuente controlada",
+latex: "i_R(t) = -\\frac{1}{3}\\left(" + textoI0 + "\\," + expTau + "\\right) = " + formatearNumero(enCero.corrientes.resistencia, 4) + "\\," + expTau + "\\text{ A}, \\qquad 2i_R(t) = " + formatearNumero(enCero.corrientes.dependiente, 4) + "\\," + expTau + "\\text{ A}"
 },
 {
-etiqueta: "Voltaje común del nodo",
-latex: "v(t) = R\\,i_R(t) = -\\frac{R\\,i_0}{3}e^{-t/\\tau}"
+etiqueta: "Voltaje común en paralelo",
+destacado: true,
+latex: "v(t) = " + textoR + "\\,i_R(t) = " + formatearNumero(enCero.voltaje, 4) + "\\," + expTau + "\\text{ V}"
 }
-],
-sustitucion: "i_R(t) = " + formatearNumero(enCero.corrientes.resistencia, 4) + "\\," + expTau + "\\text{ A}, \\quad 2i_R(t) = " + formatearNumero(enCero.corrientes.dependiente, 4) + "\\," + expTau + "\\text{ A}, \\quad v(t) = " + formatearNumero(enCero.voltaje, 4) + "\\," + expTau + "\\text{ V}"
+]
 },
 {
 numero: 5,
 titulo: "Potencias y conservación de energía",
-nota: "El inductor entrega la energía W_0: 1/3 se disipa en R y 2/3 es absorbida por la fuente controlada.",
+nota: "Bajo convención pasiva (p < 0 entrega, p > 0 absorbe), R disipa 1/3 de W_0 y 2i_R absorbe 2/3:",
 bloques: [
 {
-etiqueta: "Potencias instantáneas (convención pasiva)",
-latex: "p_L(t) = v(t)i_L(t), \\quad p_R(t) = v(t)i_R(t), \\quad p_{\\text{dep}}(t) = v(t)(2i_R(t))"
+etiqueta: "Potencias instantáneas (p = v \u00B7 i)",
+latex: "p_L(t) = " + formatearNumero(enCero.potencias.inductor, 4) + "\\," + expDosTau + "\\text{ W}, \\quad p_R(t) = " + formatearNumero(enCero.potencias.resistencia, 4) + "\\," + expDosTau + "\\text{ W}, \\quad p_{\\text{dep}}(t) = " + formatearNumero(enCero.potencias.dependiente, 4) + "\\," + expDosTau + "\\text{ W}"
 },
 {
-etiqueta: "Energía inicial y distribución",
-latex: "W_0 = \\frac{1}{2}Li_0^2, \\quad w_L(t) = W_0 e^{-2t/\\tau}, \\quad w_R(t) = \\frac{W_0}{3}(1 - e^{-2t/\\tau}), \\quad w_{\\text{dep}}(t) = \\frac{2W_0}{3}(1 - e^{-2t/\\tau})"
+etiqueta: "Energía magnética inicial",
+latex: "W_0 = \\frac{1}{2}(" + textoL + ")(" + textoI0Par + ")^2 = " + formatearNumero(enCero.energias.inicial, 4) + "\\text{ J}"
+},
+{
+etiqueta: "Distribución de energía en el tiempo",
+destacado: true,
+latex: "w_L(t) = " + formatearNumero(enCero.energias.inicial, 4) + "\\," + expDosTau + "\\text{ J}, \\quad w_R(t) = " + formatearNumero(enCero.energias.inicial / 3, 4) + "(1 - " + expDosTau + ")\\text{ J}, \\quad w_{\\text{dep}}(t) = " + formatearNumero((2 * enCero.energias.inicial) / 3, 4) + "(1 - " + expDosTau + ")\\text{ J}"
 }
-],
-sustitucion: "W_0 = " + formatearNumero(enCero.energias.inicial, 4) + "\\text{ J}, \\quad p_L(0) = " + formatearNumero(enCero.potencias.inductor, 4) + "\\text{ W}, \\quad w_L(t) = " + formatearNumero(enCero.energias.inicial, 4) + "\\," + expDosTau + "\\text{ J}"
+]
 }
 ];
 }
@@ -558,22 +556,6 @@ caja.appendChild(formula);
 tarjeta.appendChild(caja);
 });
 
-if (estado.mostrarValoresPasos) {
-var cajaValores = document.createElement("div");
-cajaValores.className = "cajaSustitucion";
-
-var etiquetaValores = document.createElement("span");
-etiquetaValores.className = "etiquetaBloque";
-etiquetaValores.textContent = "Con valores actuales";
-cajaValores.appendChild(etiquetaValores);
-
-var formulaValores = document.createElement("div");
-renderizarLatex(formulaValores, etapa.sustitucion);
-cajaValores.appendChild(formulaValores);
-
-tarjeta.appendChild(cajaValores);
-}
-
 return tarjeta;
 }
 
@@ -586,7 +568,6 @@ listaVisible.forEach(function (etapa) {
 referencias.contenedorEtapas.appendChild(crearTarjetaEtapa(etapa));
 });
 
-referencias.botonValoresPasos.setAttribute("aria-pressed", String(estado.mostrarValoresPasos));
 referencias.botonVerTodo.setAttribute("aria-pressed", String(estado.verTodoPasos));
 referencias.navegacionEtapas.classList.toggle("oculto", estado.verTodoPasos);
 referencias.pieEtapas.classList.toggle("oculto", estado.verTodoPasos);
@@ -606,7 +587,7 @@ referencias.botonSiguienteEtapa.disabled = estado.etapaActiva >= etapas.length -
 
 function actualizarTodo() {
 var constantes = modelo.calcularConstanteDeTiempo(estado.resistencia, estado.inductancia);
-actualizarCabeceraYDiagrama(constantes);
+actualizarDiagrama();
 renderizarGrafica(constantes);
 renderizarDesarrollo(constantes);
 }
@@ -730,8 +711,7 @@ window.addEventListener("pointercancel", detenerRepeticionPaso);
 
 referencias.botonValoresDiagrama.addEventListener("click", function () {
 estado.mostrarValoresDiagrama = !estado.mostrarValoresDiagrama;
-var constantes = modelo.calcularConstanteDeTiempo(estado.resistencia, estado.inductancia);
-actualizarCabeceraYDiagrama(constantes);
+actualizarDiagrama();
 });
 
 referencias.botonesMagnitud.forEach(function (boton, indice) {
@@ -769,12 +749,6 @@ chip.setAttribute("aria-pressed", String(estado.elementosVisibles[clave]));
 var constantes = modelo.calcularConstanteDeTiempo(estado.resistencia, estado.inductancia);
 renderizarGrafica(constantes);
 });
-});
-
-referencias.botonValoresPasos.addEventListener("click", function () {
-estado.mostrarValoresPasos = !estado.mostrarValoresPasos;
-var constantes = modelo.calcularConstanteDeTiempo(estado.resistencia, estado.inductancia);
-renderizarDesarrollo(constantes);
 });
 
 referencias.botonVerTodo.addEventListener("click", function () {
@@ -819,7 +793,6 @@ estado.inductancia = valoresIniciales.inductancia;
 estado.unidadInductancia = valoresIniciales.unidadInductancia;
 estado.corrienteInicial = valoresIniciales.corrienteInicial;
 estado.mostrarValoresDiagrama = true;
-estado.mostrarValoresPasos = true;
 estado.etapaActiva = 0;
 estado.verTodoPasos = false;
 estado.elementosVisibles.inductor = true;

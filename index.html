@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulador RL con Fuente Controlada</title>
+<title>Circuito RL con fuente controlada</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="./estilos.css">
 </head>
@@ -18,28 +18,9 @@
 <circle cx="25" cy="16" r="1.5" fill="currentColor"/>
 </svg>
 </span>
-<div class="textoTitulo">
-<h1 class="tituloPrincipal">Simulador de Circuito RL</h1>
-<span class="subtituloPrincipal">Respuesta natural con fuente controlada 2i<sub>R</sub></span>
+<h1 class="tituloPrincipal">Circuito RL con fuente controlada</h1>
 </div>
-</div>
-<div class="zonaCabeceraDerecha">
-<dl class="resumenCabecera" aria-label="Constantes del circuito">
-<div class="datoCabecera">
-<dt>R<sub>eq</sub></dt>
-<dd id="valorReq">1 &#937;</dd>
-</div>
-<div class="datoCabecera">
-<dt>&#964;</dt>
-<dd id="valorTau">1 s</dd>
-</div>
-<div class="datoCabecera">
-<dt>5&#964;</dt>
-<dd id="valorCincoTau">5 s</dd>
-</div>
-</dl>
-<button type="button" id="botonReiniciar" class="botonReiniciar">Reiniciar</button>
-</div>
+<button type="button" id="botonReiniciar" class="botonAccion">Reiniciar</button>
 </header>
 
 <main class="mesa">
@@ -50,7 +31,7 @@
 </div>
 <div class="cuerpoCircuito">
 <div class="cajaDiagrama">
-<svg id="diagramaCircuito" class="svgCircuito" viewBox="34 42 486 222" role="img" aria-label="Circuito RL en paralelo con resistencia R, fuente controlada de corriente 2iR e inductor L">
+<svg id="diagramaCircuito" class="svgCircuito" viewBox="44 44 472 218" role="img" aria-label="Circuito RL en paralelo con resistencia R, fuente controlada de corriente 2iR e inductor L">
 <line class="trazoCable" x1="115" y1="54" x2="405" y2="54"/>
 <line class="trazoCable" x1="115" y1="226" x2="405" y2="226"/>
 <circle class="puntoNodo" cx="260" cy="54" r="3.4"/>
@@ -112,18 +93,18 @@
 </div>
 <div class="cajaStepper">
 <button type="button" class="botonPaso" data-campo="numeroR" data-direccion="-1" aria-label="Disminuir resistencia">
-<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M8 2L3.5 6 8 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 6h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <input id="numeroR" class="campoNumero" type="number" inputmode="decimal" min="0.1" step="0.5" value="3">
 <button type="button" class="botonPaso" data-campo="numeroR" data-direccion="1" aria-label="Aumentar resistencia">
-<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2L8.5 6 4 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 2.5v7M2.5 6h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 </div>
 </div>
 
 <div class="controlParametro">
 <div class="filaEtiqueta">
-<label for="numeroL" class="nombreParametro">Inductancia</label>
+<label for="numeroL" class="nombreParametro">Inductancia L</label>
 <span class="grupoRadioUnidad" role="radiogroup" aria-label="Unidad de inductancia">
 <input type="radio" id="unidadH" name="unidadInductancia" value="H" class="visualmenteOculto" checked>
 <label for="unidadH" class="etiquetaUnidad">H</label>
@@ -133,11 +114,11 @@
 </div>
 <div class="cajaStepper">
 <button type="button" class="botonPaso" data-campo="numeroL" data-direccion="-1" aria-label="Disminuir inductancia">
-<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M8 2L3.5 6 8 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 6h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <input id="numeroL" class="campoNumero" type="number" inputmode="decimal" min="0.01" step="0.1" value="1">
 <button type="button" class="botonPaso" data-campo="numeroL" data-direccion="1" aria-label="Aumentar inductancia">
-<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2L8.5 6 4 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 2.5v7M2.5 6h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 </div>
 </div>
@@ -149,11 +130,11 @@
 </div>
 <div class="cajaStepper">
 <button type="button" class="botonPaso" data-campo="numeroI0" data-direccion="-1" aria-label="Disminuir corriente inicial">
-<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M8 2L3.5 6 8 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 6h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <input id="numeroI0" class="campoNumero" type="number" inputmode="decimal" step="0.5" value="5">
 <button type="button" class="botonPaso" data-campo="numeroI0" data-direccion="1" aria-label="Aumentar corriente inicial">
-<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2L8.5 6 4 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 2.5v7M2.5 6h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 </div>
 </div>
@@ -194,10 +175,7 @@
 <section class="panel panelPasos" aria-labelledby="tituloPasos">
 <div class="encabezadoPanel encabezadoPasos">
 <h2 id="tituloPasos" class="tituloPanel">Desarrollo paso a paso</h2>
-<div class="accionesPasos">
-<button type="button" id="botonValoresPasos" class="botonAlternar" aria-pressed="true">Sustituir valores</button>
 <button type="button" id="botonVerTodo" class="botonAlternar" aria-pressed="false">Ver todo</button>
-</div>
 </div>
 <nav id="navegacionEtapas" class="barraEtapas" aria-label="Etapas del desarrollo">
 <button type="button" class="botonEtapa" data-etapa="0" aria-current="step">1. LCK y Ohm</button>

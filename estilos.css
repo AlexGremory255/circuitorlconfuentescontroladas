@@ -99,93 +99,41 @@ justify-content: center;
 flex-shrink: 0;
 }
 
-.textoTitulo {
-display: flex;
-align-items: baseline;
-gap: 10px;
-flex-wrap: wrap;
-}
-
 .tituloPrincipal {
 margin: 0;
-font-size: clamp(1rem, 1.1vw + 0.4rem, 1.2rem);
+font-size: clamp(0.98rem, 1vw + 0.38rem, 1.15rem);
 font-weight: 700;
 color: var(--textoPrincipal);
 }
 
-.subtituloPrincipal {
-font-size: 0.85rem;
-color: var(--textoSecundario);
-font-weight: 500;
-}
-
-.zonaCabeceraDerecha {
-display: flex;
+.botonAccion, .botonAlternar, .botonNavEtapa {
+appearance: none;
+height: 29px;
+padding: 0 10px;
+display: inline-flex;
 align-items: center;
-gap: 10px;
-flex-wrap: wrap;
-}
-
-.resumenCabecera {
-margin: 0;
-display: flex;
-align-items: center;
-gap: 6px;
-background-color: var(--pozo);
-border: 1px solid var(--bordeSutil);
-border-radius: 10px;
-padding: 3px;
-box-shadow: var(--sombraPozo);
-}
-
-.datoCabecera {
-display: flex;
-align-items: baseline;
-gap: 6px;
-padding: 4px 10px;
-background-color: var(--panel);
-border-radius: 7px;
-box-shadow: var(--sombraFicha);
-}
-
-.datoCabecera dt {
-margin: 0;
+justify-content: center;
+font: inherit;
 font-size: 0.78rem;
 font-weight: 600;
-color: var(--textoSecundario);
-}
-
-.datoCabecera dd {
-margin: 0;
-font-size: 0.86rem;
-font-weight: 700;
-color: var(--acentoOscuro);
-font-variant-numeric: tabular-nums;
-}
-
-.botonReiniciar, .botonAlternar, .botonNavEtapa {
-appearance: none;
-font: inherit;
-font-size: 0.82rem;
-font-weight: 600;
-border-radius: 9px;
-border: 1px solid var(--bordeFuerte);
+border-radius: 7px;
+border: 1px solid var(--bordeSutil);
 background-color: var(--panel);
-color: var(--textoPrincipal);
-padding: 6px 12px;
+color: var(--textoSecundario);
 cursor: pointer;
-box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.botonReiniciar:hover, .botonAlternar:hover, .botonNavEtapa:hover:not(:disabled) {
+.botonAccion:hover, .botonAlternar:hover, .botonNavEtapa:hover:not(:disabled) {
 background-color: var(--pozo);
-border-color: var(--textoSuave);
+border-color: var(--bordeFuerte);
+color: var(--textoPrincipal);
 }
 
 .botonAlternar[aria-pressed="true"] {
 background-color: var(--acentoSuave);
-border-color: var(--acento);
+border-color: #7DD3FC;
 color: var(--acentoOscuro);
 }
 
@@ -242,9 +190,9 @@ color: var(--textoPrincipal);
 
 .cuerpoCircuito {
 display: grid;
-grid-template-columns: minmax(0, 1.35fr) minmax(205px, 0.9fr);
+grid-template-columns: minmax(0, 1fr) 192px;
 gap: 14px;
-padding: 12px 15px;
+padding: 10px 14px 12px;
 align-items: center;
 min-block-size: 0;
 }
@@ -254,7 +202,7 @@ background-color: var(--pozo);
 border: 1px solid var(--bordeSutil);
 border-radius: 12px;
 box-shadow: var(--sombraPozo);
-padding: 8px 10px;
+padding: 6px 8px;
 display: flex;
 align-items: center;
 justify-content: center;
@@ -264,9 +212,9 @@ min-block-size: 0;
 .svgCircuito {
 display: block;
 width: 100%;
-max-inline-size: 390px;
+max-inline-size: 470px;
 height: auto;
-max-block-size: 225px;
+max-block-size: 252px;
 }
 
 .trazoCable {
@@ -318,14 +266,14 @@ fill: var(--acento);
 
 .etiquetaCorriente {
 fill: var(--acentoOscuro);
-font-size: 15px;
+font-size: 15.5px;
 font-weight: 600;
 font-style: italic;
 }
 
 .etiquetaComponente, .etiquetaDependiente, .etiquetaVoltaje, .signoPolaridad {
 fill: #0F172A;
-font-size: 15px;
+font-size: 15.5px;
 font-weight: 600;
 }
 
@@ -335,7 +283,7 @@ font-style: italic;
 
 .etiquetaValor {
 fill: var(--acentoOscuro);
-font-size: 13px;
+font-size: 13.5px;
 font-weight: 700;
 font-variant-numeric: tabular-nums;
 }
@@ -347,18 +295,17 @@ display: none;
 .panelControles {
 display: flex;
 flex-direction: column;
-gap: 8px;
+gap: 9px;
 min-width: 0;
 }
 
 .controlParametro {
-background-color: var(--pozo);
-border: 1px solid var(--bordeSutil);
-border-radius: 10px;
-padding: 7px 9px;
+background: transparent;
+border: 0;
+padding: 0;
 display: flex;
 flex-direction: column;
-gap: 5px;
+gap: 4px;
 }
 
 .filaEtiqueta {
@@ -369,32 +316,32 @@ gap: 8px;
 }
 
 .nombreParametro {
-font-size: 0.82rem;
-font-weight: 600;
-color: var(--textoPrincipal);
-}
-
-.unidadParametro {
 font-size: 0.78rem;
 font-weight: 600;
 color: var(--textoSecundario);
 }
 
+.unidadParametro {
+font-size: 0.75rem;
+font-weight: 600;
+color: var(--textoSuave);
+}
+
 .grupoRadioUnidad {
 display: inline-flex;
-background-color: var(--panel);
+background-color: var(--pozo);
 border: 1px solid var(--bordeSutil);
-border-radius: 7px;
-padding: 2px;
-gap: 2px;
+border-radius: 6px;
+padding: 1px;
+gap: 1px;
 }
 
 .etiquetaUnidad {
-font-size: 0.74rem;
+font-size: 0.71rem;
 font-weight: 700;
 color: var(--textoSecundario);
-padding: 2px 7px;
-border-radius: 5px;
+padding: 1px 6px;
+border-radius: 4px;
 cursor: pointer;
 user-select: none;
 transition: background-color 140ms ease, color 140ms ease;
@@ -411,29 +358,39 @@ outline-offset: 1px;
 }
 
 .cajaStepper {
+height: 31px;
 display: grid;
 grid-template-columns: 30px minmax(0, 1fr) 30px;
-gap: 4px;
-align-items: center;
+gap: 0;
+padding: 0;
+align-items: stretch;
 background-color: var(--campo);
-border: 1px solid var(--bordeSutil);
-border-radius: 8px;
-padding: 2px;
-box-shadow: var(--sombraPozo);
+border: 1px solid var(--bordeFuerte);
+border-radius: 7px;
+overflow: hidden;
+box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .botonPaso {
 appearance: none;
-height: 28px;
+height: auto;
 border: 0;
-border-radius: 6px;
-background-color: var(--pozo);
-color: var(--textoPrincipal);
+border-radius: 0;
+background-color: #F8FAFC;
+color: var(--textoSecundario);
 display: inline-flex;
 align-items: center;
 justify-content: center;
 cursor: pointer;
 transition: background-color 140ms ease, color 140ms ease;
+}
+
+.botonPaso:first-child {
+border-right: 1px solid var(--bordeSutil);
+}
+
+.botonPaso:last-child {
+border-left: 1px solid var(--bordeSutil);
 }
 
 .botonPaso:hover {
@@ -448,7 +405,7 @@ border: 0;
 background: transparent;
 text-align: center;
 font: inherit;
-font-size: 0.9rem;
+font-size: 0.88rem;
 font-weight: 700;
 font-variant-numeric: tabular-nums;
 color: var(--textoPrincipal);
@@ -614,13 +571,6 @@ font-size: 0.88rem;
 background-color: #FAFBFD;
 }
 
-.accionesPasos {
-display: flex;
-align-items: center;
-gap: 6px;
-flex-wrap: wrap;
-}
-
 .barraEtapas {
 display: flex;
 align-items: center;
@@ -728,20 +678,11 @@ border-left: 3px solid var(--acento);
 background-color: #F8FCFF;
 }
 
-.cajaSustitucion {
-background-color: var(--acentoSuave);
-border: 1px solid #BAE6FD;
-border-radius: 9px;
-padding: 8px 12px;
-overflow-x: auto;
-overflow-y: hidden;
-}
-
 .etiquetaBloque {
 display: block;
-font-size: 0.76rem;
-font-weight: 700;
-color: var(--textoSecundario);
+font-size: 0.75rem;
+font-weight: 600;
+color: var(--textoSuave);
 margin-bottom: 3px;
 }
 
@@ -769,8 +710,26 @@ cursor: not-allowed;
 box-shadow: none;
 }
 
+.katex {
+font-family: "Segoe UI", KaTeX_SansSerif, system-ui, -apple-system, KaTeX_Main, sans-serif;
+font-size: 0.98em;
+color: var(--textoPrincipal);
+font-variant-numeric: tabular-nums;
+}
+
+.katex .mathnormal, .katex .mathit {
+font-family: "Segoe UI", KaTeX_SansSerif, system-ui, -apple-system, sans-serif;
+font-style: italic;
+font-weight: 500;
+}
+
+.katex .textrm, .katex .mainrm, .katex .text {
+font-family: "Segoe UI", KaTeX_SansSerif, system-ui, -apple-system, sans-serif;
+}
+
 .katex-display {
-margin: 0.25em 0 !important;
+margin: 0.15em 0 !important;
+padding: 5px 0;
 text-align: left !important;
 overflow-x: auto;
 overflow-y: hidden;
@@ -781,7 +740,7 @@ text-align: left !important;
 }
 
 .respaldoFormula {
-font-family: "Cambria Math", Georgia, serif;
+font-family: "Segoe UI", system-ui, sans-serif;
 font-size: 0.94rem;
 color: var(--textoPrincipal);
 white-space: pre-wrap;
@@ -815,16 +774,6 @@ grid-template-columns: 1fr;
 
 .cabecera {
 padding: 10px 12px;
-}
-
-.resumenCabecera {
-width: 100%;
-justify-content: space-between;
-}
-
-.datoCabecera {
-flex: 1;
-justify-content: center;
 }
 }
 
