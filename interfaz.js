@@ -169,7 +169,7 @@ function construirSeriesGrafica(muestras, constantes) {
 var activos = estado.elementosVisibles;
 var series = [];
 var catalogo = {
-inductor: { nombre: "Inductor", color: "#0284C7" },
+inductor: { nombre: "Inductor", color: "#007A4D" },
 resistencia: { nombre: "Resistencia", color: "#D97706" },
 dependiente: { nombre: "Fuente dependiente", color: "#E11D48" }
 };

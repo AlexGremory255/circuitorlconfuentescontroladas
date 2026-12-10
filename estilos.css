@@ -1,17 +1,18 @@
 :root {
---fondoExterior: #EAEFF5;
+--fondoExterior: #EDF2EF;
 --panel: #FFFFFF;
---pozo: #F2F5F9;
+--pozo: #F2F6F4;
 --campo: #FFFFFF;
---bordeSutil: #D9E2EC;
---bordeFuerte: #BCCCDC;
+--bordeSutil: #D7E2DC;
+--bordeFuerte: #B8C9C0;
 --textoPrincipal: #0F172A;
 --textoSecundario: #475569;
 --textoSuave: #64748B;
---acento: #0284C7;
---acentoOscuro: #0369A1;
---acentoSuave: #E0F2FE;
---colorInductor: #0284C7;
+--acento: #007A4D;
+--acentoOscuro: #005C3A;
+--acentoSuave: #E6F4EE;
+--bordeAcentoSuave: #99D5BA;
+--colorInductor: #007A4D;
 --colorResistencia: #D97706;
 --colorDependiente: #E11D48;
 --sombraPanel: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 26px -14px rgba(15, 23, 42, 0.14);
@@ -67,8 +68,8 @@ min-block-size: 620px;
 }
 
 .cabecera {
-background-color: var(--panel);
-border: 1px solid var(--bordeSutil);
+background-color: var(--acento);
+border: 1px solid var(--acentoOscuro);
 border-radius: 14px;
 box-shadow: var(--sombraPanel);
 padding: 9px 16px;
@@ -77,6 +78,11 @@ align-items: center;
 justify-content: space-between;
 gap: 14px;
 flex-wrap: wrap;
+color: #FFFFFF;
+}
+
+.cabecera :focus-visible {
+outline-color: #FFFFFF;
 }
 
 .marcaTitulo {
@@ -90,9 +96,9 @@ min-width: 0;
 width: 34px;
 height: 34px;
 border-radius: 9px;
-background-color: var(--acentoSuave);
-color: var(--acentoOscuro);
-border: 1px solid #BAE6FD;
+background-color: rgba(255, 255, 255, 0.14);
+color: #FFFFFF;
+border: 1px solid rgba(255, 255, 255, 0.28);
 display: inline-flex;
 align-items: center;
 justify-content: center;
@@ -103,7 +109,19 @@ flex-shrink: 0;
 margin: 0;
 font-size: clamp(0.98rem, 1vw + 0.38rem, 1.15rem);
 font-weight: 700;
-color: var(--textoPrincipal);
+color: #FFFFFF;
+}
+
+.cabecera .botonAccion {
+background-color: var(--acentoOscuro);
+border-color: rgba(255, 255, 255, 0.32);
+color: #FFFFFF;
+}
+
+.cabecera .botonAccion:hover {
+background-color: #004A2F;
+border-color: rgba(255, 255, 255, 0.55);
+color: #FFFFFF;
 }
 
 .botonAccion, .botonAlternar, .botonNavEtapa {
@@ -133,7 +151,7 @@ color: var(--textoPrincipal);
 
 .botonAlternar[aria-pressed="true"] {
 background-color: var(--acentoSuave);
-border-color: #7DD3FC;
+border-color: var(--bordeAcentoSuave);
 color: var(--acentoOscuro);
 }
 
@@ -675,7 +693,7 @@ overflow-y: hidden;
 
 .bloqueFormulaDestacado {
 border-left: 3px solid var(--acento);
-background-color: #F8FCFF;
+background-color: #F4FBF7;
 }
 
 .etiquetaBloque {
