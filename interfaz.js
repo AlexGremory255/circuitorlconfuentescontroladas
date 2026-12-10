@@ -429,87 +429,119 @@ nota: "Con R = " + textoR + " \u03A9 y L = " + obtenerTextoInductancia() + ", la
 bloques: [
 {
 etiqueta: "Voltaje en el inductor y conexión en paralelo",
-latex: "v_L = " + textoL + "\\,\\frac{di_L}{dt} \\quad (1), \\qquad v_L = v_R = v"
+lineas: [
+"v_L = " + textoL + "\\,\\frac{di_L}{dt} \\quad (1), \\qquad v_L = v_R = v"
+]
 },
 {
 etiqueta: "Ley de Corrientes de Kirchhoff (LCK)",
-latex: "i_R + 2i_R + i_L = 0 \\implies 3i_R + i_L = 0"
+lineas: [
+"i_R + 2i_R + i_L = 0 \\implies 3i_R + i_L = 0"
+]
 },
 {
 etiqueta: "Ley de Ohm en la resistencia",
-latex: "i_R = \\frac{v_L}{" + textoR + "} \\implies \\frac{3}{" + textoR + "}\\,v_L + i_L = 0 \\quad (2)"
+lineas: [
+"i_R = \\frac{v_L}{" + textoR + "} \\implies \\frac{3}{" + textoR + "}\\,v_L + i_L = 0 \\quad (2)"
+]
 }
 ]
 },
 {
 numero: 2,
 titulo: "Ecuación diferencial de primer orden",
-nota: "Se sustituye (1) en (2) para dejar la ecuación en términos de i_L(t) con t \u2265 0:",
+nota: "Se sustituye (1) en (2) para dejar la ecuación en términos de i<sub>L</sub>(t) con t \u2265 0:",
 bloques: [
 {
-etiqueta: "Sustitución de v_L",
-latex: "\\frac{3}{" + textoR + "}\\left(" + textoL + "\\,\\frac{di_L}{dt}\\right) + i_L = 0 \\implies " + textoTau + "\\,\\frac{di_L}{dt} + i_L = 0"
+etiqueta: "Sustitución de v<sub>L</sub>",
+lineas: [
+"\\frac{3}{" + textoR + "}\\left(" + textoL + "\\,\\frac{di_L}{dt}\\right) + i_L = 0 \\implies " + textoTau + "\\,\\frac{di_L}{dt} + i_L = 0"
+]
 },
 {
 etiqueta: "Forma estándar homogénea",
 destacado: true,
-latex: "\\frac{di_L}{dt} + " + textoCoef + "\\,i_L = 0"
+lineas: [
+"\\frac{di_L}{dt} + " + textoCoef + "\\,i_L = 0"
+]
 }
 ]
 },
 {
 numero: 3,
 titulo: "Solución por variables separables",
-nota: "Se integra respecto al tiempo y se evalúa la condición inicial i_L(0) = " + textoI0 + " A:",
+nota: "Se integra respecto al tiempo y se evalúa la condición inicial i<sub>L</sub>(0) = " + textoI0 + " A:",
 bloques: [
 {
 etiqueta: "Separación e integración",
-latex: "\\int \\frac{di_L}{i_L} = -\\int " + textoCoef + "\\,dt \\implies \\ln|i_L| = -" + textoCoef + "\\,t + K"
+lineas: [
+"\\int \\frac{di_L}{i_L} = -\\int " + textoCoef + "\\,dt \\implies \\ln|i_L| = -" + textoCoef + "\\,t + K"
+]
 },
 {
 etiqueta: "Resistencia equivalente y constante de tiempo",
-latex: "R_{eq} = \\frac{" + textoR + "}{3} = " + textoReq + "\\,\\Omega, \\qquad \\tau = \\frac{3(" + textoL + ")}{" + textoR + "} = " + textoTau + "\\text{ s}, \\qquad 5\\tau = " + textoCincoTau + "\\text{ s}"
+lineas: [
+"R_{eq} = \\frac{" + textoR + "}{3} = " + textoReq + "\\,\\Omega",
+"\\tau = \\frac{3(" + textoL + ")}{" + textoR + "} = " + textoTau + "\\text{ s}, \\qquad 5\\tau = " + textoCincoTau + "\\text{ s}"
+]
 },
 {
 etiqueta: "Evaluación en t = 0 y corriente del inductor",
 destacado: true,
-latex: "i_L(0) = A\\,e^{0} = " + textoI0 + " \\implies i_L(t) = " + textoI0 + "\\," + expTau + "\\text{ A}"
+lineas: [
+"i_L(0) = A\\,e^{0} = " + textoI0 + " \\implies i_L(t) = " + textoI0 + "\\," + expTau + "\\text{ A}"
+]
 }
 ]
 },
 {
 numero: 4,
 titulo: "Corrientes de rama y voltaje común",
-nota: "De 3i_R + i_L = 0 y la Ley de Ohm se obtienen directamente i_R(t), 2i_R(t) y v(t):",
+nota: "De 3i<sub>R</sub> + i<sub>L</sub> = 0 y la Ley de Ohm se obtienen directamente i<sub>R</sub>(t), 2i<sub>R</sub>(t) y v(t):",
 bloques: [
 {
 etiqueta: "Corriente en la resistencia y en la fuente controlada",
-latex: "i_R(t) = -\\frac{1}{3}\\left(" + textoI0 + "\\," + expTau + "\\right) = " + formatearNumero(enCero.corrientes.resistencia, 4) + "\\," + expTau + "\\text{ A}, \\qquad 2i_R(t) = " + formatearNumero(enCero.corrientes.dependiente, 4) + "\\," + expTau + "\\text{ A}"
+lineas: [
+"i_R(t) = -\\frac{1}{3}\\left(" + textoI0 + "\\," + expTau + "\\right) = " + formatearNumero(enCero.corrientes.resistencia, 4) + "\\," + expTau + "\\text{ A}",
+"2i_R(t) = " + formatearNumero(enCero.corrientes.dependiente, 4) + "\\," + expTau + "\\text{ A}"
+]
 },
 {
 etiqueta: "Voltaje común en paralelo",
 destacado: true,
-latex: "v(t) = " + textoR + "\\,i_R(t) = " + formatearNumero(enCero.voltaje, 4) + "\\," + expTau + "\\text{ V}"
+lineas: [
+"v(t) = " + textoR + "\\,i_R(t) = " + formatearNumero(enCero.voltaje, 4) + "\\," + expTau + "\\text{ V}"
+]
 }
 ]
 },
 {
 numero: 5,
 titulo: "Potencias y conservación de energía",
-nota: "Bajo convención pasiva (p < 0 entrega, p > 0 absorbe), R disipa 1/3 de W_0 y 2i_R absorbe 2/3:",
+nota: "Bajo convención pasiva (p < 0 entrega, p > 0 absorbe), R disipa 1/3 de W<sub>0</sub> y 2i<sub>R</sub> absorbe 2/3:",
 bloques: [
 {
 etiqueta: "Potencias instantáneas (p = v \u00B7 i)",
-latex: "p_L(t) = " + formatearNumero(enCero.potencias.inductor, 4) + "\\," + expDosTau + "\\text{ W}, \\quad p_R(t) = " + formatearNumero(enCero.potencias.resistencia, 4) + "\\," + expDosTau + "\\text{ W}, \\quad p_{\\text{dep}}(t) = " + formatearNumero(enCero.potencias.dependiente, 4) + "\\," + expDosTau + "\\text{ W}"
+lineas: [
+"p_L(t) = " + formatearNumero(enCero.potencias.inductor, 4) + "\\," + expDosTau + "\\text{ W}",
+"p_R(t) = " + formatearNumero(enCero.potencias.resistencia, 4) + "\\," + expDosTau + "\\text{ W}",
+"p_{\\text{dep}}(t) = " + formatearNumero(enCero.potencias.dependiente, 4) + "\\," + expDosTau + "\\text{ W}"
+]
 },
 {
 etiqueta: "Energía magnética inicial",
-latex: "W_0 = \\frac{1}{2}(" + textoL + ")(" + textoI0Par + ")^2 = " + formatearNumero(enCero.energias.inicial, 4) + "\\text{ J}"
+lineas: [
+"W_0 = \\frac{1}{2}(" + textoL + ")(" + textoI0Par + ")^2 = " + formatearNumero(enCero.energias.inicial, 4) + "\\text{ J}"
+]
 },
 {
 etiqueta: "Distribución de energía en el tiempo",
 destacado: true,
-latex: "w_L(t) = " + formatearNumero(enCero.energias.inicial, 4) + "\\," + expDosTau + "\\text{ J}, \\quad w_R(t) = " + formatearNumero(enCero.energias.inicial / 3, 4) + "(1 - " + expDosTau + ")\\text{ J}, \\quad w_{\\text{dep}}(t) = " + formatearNumero((2 * enCero.energias.inicial) / 3, 4) + "(1 - " + expDosTau + ")\\text{ J}"
+lineas: [
+"w_L(t) = " + formatearNumero(enCero.energias.inicial, 4) + "\\," + expDosTau + "\\text{ J}",
+"w_R(t) = " + formatearNumero(enCero.energias.inicial / 3, 4) + "(1 - " + expDosTau + ")\\text{ J}",
+"w_{\\text{dep}}(t) = " + formatearNumero((2 * enCero.energias.inicial) / 3, 4) + "(1 - " + expDosTau + ")\\text{ J}"
+]
 }
 ]
 }
@@ -537,7 +569,7 @@ tarjeta.appendChild(encabezado);
 
 var nota = document.createElement("p");
 nota.className = "notaEtapa";
-nota.textContent = etapa.nota;
+nota.innerHTML = etapa.nota;
 tarjeta.appendChild(nota);
 
 etapa.bloques.forEach(function (bloque) {
@@ -546,12 +578,17 @@ caja.className = bloque.destacado ? "bloqueFormula bloqueFormulaDestacado" : "bl
 
 var etiqueta = document.createElement("span");
 etiqueta.className = "etiquetaBloque";
-etiqueta.textContent = bloque.etiqueta;
+etiqueta.innerHTML = bloque.etiqueta;
 caja.appendChild(etiqueta);
 
+var lista = document.createElement("div");
+lista.className = "listaFormulas";
+bloque.lineas.forEach(function (expresion) {
 var formula = document.createElement("div");
-renderizarLatex(formula, bloque.latex);
-caja.appendChild(formula);
+renderizarLatex(formula, expresion);
+lista.appendChild(formula);
+});
+caja.appendChild(lista);
 
 tarjeta.appendChild(caja);
 });

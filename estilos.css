@@ -633,60 +633,67 @@ min-block-size: 0;
 overflow-y: auto;
 scrollbar-gutter: stable;
 overscroll-behavior: contain;
-padding: 13px 15px;
+padding: 16px 18px;
 display: flex;
 flex-direction: column;
-gap: 12px;
+gap: 14px;
 }
 
 .tarjetaEtapa {
 background-color: var(--pozo);
 border: 1px solid var(--bordeSutil);
 border-radius: 12px;
-padding: 12px 14px;
+padding: 16px 18px;
 display: flex;
 flex-direction: column;
-gap: 9px;
+gap: 12px;
 }
 
 .encabezadoEtapa {
 display: flex;
-align-items: baseline;
-gap: 8px;
+align-items: center;
+gap: 10px;
 }
 
 .numeroEtapa {
 display: inline-flex;
 align-items: center;
 justify-content: center;
-width: 22px;
-height: 22px;
+width: 25px;
+height: 25px;
 border-radius: 999px;
 background-color: var(--acento);
 color: #FFFFFF;
-font-size: 0.75rem;
+font-size: 0.82rem;
 font-weight: 700;
 flex-shrink: 0;
 }
 
 .tituloEtapa {
 margin: 0;
-font-size: 0.92rem;
+font-size: clamp(0.98rem, 0.35vw + 0.86rem, 1.12rem);
 font-weight: 700;
 color: var(--textoPrincipal);
 }
 
 .notaEtapa {
 margin: 0;
-font-size: 0.84rem;
+font-size: clamp(0.9rem, 0.3vw + 0.8rem, 1rem);
+line-height: 1.55;
 color: var(--textoSecundario);
+}
+
+.notaEtapa sub, .etiquetaBloque sub {
+font-size: 0.76em;
+line-height: 0;
+vertical-align: -0.22em;
 }
 
 .bloqueFormula {
 background-color: var(--panel);
 border: 1px solid var(--bordeSutil);
-border-radius: 9px;
-padding: 8px 12px;
+border-radius: 10px;
+padding: 11px 15px;
 overflow-x: auto;
 overflow-y: hidden;
 }
@@ -698,10 +705,16 @@ background-color: #F4FBF7;
 
 .etiquetaBloque {
 display: block;
-font-size: 0.75rem;
+font-size: 0.84rem;
 font-weight: 600;
-color: var(--textoSuave);
-margin-bottom: 3px;
+color: var(--textoSecundario);
+margin-bottom: 5px;
+}
+
+.listaFormulas {
+display: flex;
+flex-direction: column;
+gap: 4px;
 }
 
 .pieEtapas {
@@ -709,14 +722,14 @@ display: flex;
 align-items: center;
 justify-content: space-between;
 gap: 10px;
-padding: 9px 15px;
+padding: 10px 16px;
 border-top: 1px solid var(--bordeSutil);
 background-color: #FAFBFD;
 flex-shrink: 0;
 }
 
 .indicadorEtapa {
-font-size: 0.8rem;
+font-size: 0.82rem;
 font-weight: 600;
 color: var(--textoSecundario);
 font-variant-numeric: tabular-nums;
@@ -730,7 +743,7 @@ box-shadow: none;
 
 .katex {
 font-family: "Segoe UI", KaTeX_SansSerif, system-ui, -apple-system, KaTeX_Main, sans-serif;
-font-size: 0.98em;
+font-size: clamp(1.06em, 0.35vw + 0.94em, 1.2em);
 color: var(--textoPrincipal);
 font-variant-numeric: tabular-nums;
 }
