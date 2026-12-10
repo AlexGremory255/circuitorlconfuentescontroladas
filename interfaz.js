@@ -346,16 +346,12 @@ ticks: {
 color: "#475569",
 font: { size: 11, weight: "600" },
 callback: function (valorMarca) {
-if (tau <= 0) {
-return formatearNumero(valorMarca, 2);
-}
-var multiplo = Math.round(valorMarca / tau);
-return multiplo === 0 ? "0" : multiplo + "\u03C4";
+return formatearNumero(valorMarca, 3) + " s";
 }
 },
 title: {
 display: true,
-text: "Tiempo t (5\u03C4 = " + formatearNumero(limiteTiempo, 3) + " s)",
+text: "Tiempo t (s)",
 color: "#475569",
 font: { size: 11, weight: "600" }
 }
