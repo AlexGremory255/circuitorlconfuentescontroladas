@@ -8,11 +8,11 @@
 --textoPrincipal: #0F172A;
 --textoSecundario: #475569;
 --textoSuave: #64748B;
---acento: #007A4D;
---acentoOscuro: #005C3A;
+--acento: #008E5A;
+--acentoOscuro: #006B43;
 --acentoSuave: #E6F4EE;
 --bordeAcentoSuave: #99D5BA;
---colorInductor: #007A4D;
+--colorInductor: #008E5A;
 --colorResistencia: #D97706;
 --colorDependiente: #E11D48;
 --sombraPanel: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 26px -14px rgba(15, 23, 42, 0.14);
@@ -69,10 +69,11 @@ min-block-size: 620px;
 
 .cabecera {
 background-color: var(--acento);
-border: 1px solid var(--acentoOscuro);
+background-image: none;
+border: 1px solid #00754A;
 border-radius: 14px;
 box-shadow: var(--sombraPanel);
-padding: 9px 16px;
+padding: 8px 16px;
 display: flex;
 align-items: center;
 justify-content: space-between;
@@ -88,20 +89,36 @@ outline-color: #FFFFFF;
 .marcaTitulo {
 display: flex;
 align-items: center;
-gap: 11px;
+gap: 12px;
 min-width: 0;
 }
 
-.iconoMarca {
-width: 34px;
-height: 34px;
-border-radius: 9px;
-background-color: rgba(255, 255, 255, 0.14);
-color: #FFFFFF;
-border: 1px solid rgba(255, 255, 255, 0.28);
-display: inline-flex;
+.zonaDerechaCabecera {
+display: flex;
 align-items: center;
-justify-content: center;
+gap: 12px;
+flex-shrink: 0;
+}
+
+.logoFie {
+display: block;
+height: 30px;
+width: auto;
+flex-shrink: 0;
+}
+
+.logoUmsnh {
+display: block;
+height: 36px;
+width: auto;
+flex-shrink: 0;
+}
+
+.separadorCabecera {
+display: block;
+width: 1px;
+height: 24px;
+background-color: rgba(255, 255, 255, 0.35);
 flex-shrink: 0;
 }
 
@@ -113,14 +130,14 @@ color: #FFFFFF;
 }
 
 .cabecera .botonAccion {
-background-color: var(--acentoOscuro);
-border-color: rgba(255, 255, 255, 0.32);
+background-color: #006B43;
+border-color: rgba(255, 255, 255, 0.38);
 color: #FFFFFF;
 }
 
 .cabecera .botonAccion:hover {
-background-color: #004A2F;
-border-color: rgba(255, 255, 255, 0.55);
+background-color: #005535;
+border-color: rgba(255, 255, 255, 0.65);
 color: #FFFFFF;
 }
 
