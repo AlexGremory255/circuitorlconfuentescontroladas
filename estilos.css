@@ -65,27 +65,35 @@ outline-offset: 2px;
 .aplicacion {
 max-inline-size: 1480px;
 margin-inline: auto;
-padding: clamp(10px, 1.1vw, 18px);
+padding: clamp(10px, 1vw, 16px);
 display: flex;
 flex-direction: column;
-gap: clamp(10px, 1vw, 14px);
-block-size: 100dvh;
-min-block-size: 620px;
+block-size: calc(100dvh - 54px);
+min-block-size: 560px;
 }
 
 .cabecera {
+position: sticky;
+top: 0;
+z-index: 20;
+width: 100%;
 background-color: var(--acento);
 background-image: none;
-border: 1px solid #00754A;
-border-radius: 14px;
-box-shadow: var(--sombraPanel);
-padding: 8px 16px;
+border: 0;
+border-bottom: 2px solid #006B43;
+border-radius: 0;
+color: #FFFFFF;
+}
+
+.contenidoCabecera {
+max-inline-size: 1480px;
+margin-inline: auto;
+padding: 8px clamp(12px, 1.1vw, 18px);
 display: flex;
 align-items: center;
 justify-content: space-between;
 gap: 14px;
 flex-wrap: wrap;
-color: #FFFFFF;
 }
 
 .cabecera :focus-visible {
@@ -149,33 +157,37 @@ color: #FFFFFF;
 
 .botonAccion, .botonAlternar, .botonNavEtapa {
 appearance: none;
-height: 29px;
-padding: 0 10px;
+height: 30px;
+padding: 0 11px;
 display: inline-flex;
 align-items: center;
 justify-content: center;
 font: inherit;
 font-size: 0.78rem;
 font-weight: 600;
-border-radius: 7px;
-border: 1px solid var(--bordeSutil);
+border-radius: 5px;
+border: 1px solid var(--bordeFuerte);
 background-color: var(--panel);
-color: var(--textoSecundario);
+color: var(--textoPrincipal);
 cursor: pointer;
-box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .botonAccion:hover, .botonAlternar:hover, .botonNavEtapa:hover:not(:disabled) {
 background-color: var(--pozo);
-border-color: var(--bordeFuerte);
-color: var(--textoPrincipal);
+border-color: var(--textoSecundario);
 }
 
 .botonAlternar[aria-pressed="true"] {
-background-color: var(--acentoSuave);
-border-color: var(--bordeAcentoSuave);
-color: var(--acentoOscuro);
+background-color: var(--acentoOscuro);
+border-color: var(--acentoOscuro);
+color: #FFFFFF;
+}
+
+.botonAlternar[aria-pressed="true"]:hover {
+background-color: #005535;
+border-color: #005535;
+color: #FFFFFF;
 }
 
 .mesa {
@@ -531,17 +543,16 @@ margin-inline-end: 2px;
 appearance: none;
 display: inline-flex;
 align-items: center;
-gap: 6px;
+gap: 7px;
 font: inherit;
 font-size: 0.78rem;
 font-weight: 600;
 padding: 4px 10px;
-border-radius: 999px;
+border-radius: 5px;
 border: 1px solid var(--bordeFuerte);
 background-color: var(--panel);
 color: var(--textoPrincipal);
 cursor: pointer;
-box-shadow: var(--sombraFicha);
 transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
 }
 
@@ -615,10 +626,10 @@ background-color: #FAFBFD;
 
 .barraEtapas {
 display: flex;
-align-items: center;
-gap: 3px;
-padding: 7px 10px;
-background-color: var(--pozo);
+align-items: stretch;
+gap: 2px;
+padding: 0 12px;
+background-color: #FAFBFD;
 border-bottom: 1px solid var(--bordeSutil);
 overflow-x: auto;
 flex-shrink: 0;
@@ -626,29 +637,31 @@ flex-shrink: 0;
 
 .botonEtapa {
 appearance: none;
-border: 1px solid transparent;
-border-radius: 8px;
+position: relative;
+border: 0;
+border-bottom: 2px solid transparent;
+border-radius: 0;
 background: transparent;
 color: var(--textoSecundario);
 font: inherit;
-font-size: 0.76rem;
+font-size: 0.77rem;
 font-weight: 600;
-padding: 5px 7px;
+padding: 9px 9px 8px;
 white-space: nowrap;
 cursor: pointer;
-transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 
 .botonEtapa:hover {
 color: var(--textoPrincipal);
-background-color: rgba(255, 255, 255, 0.65);
+background-color: var(--pozo);
 }
 
 .botonEtapa[aria-current="step"] {
-background-color: var(--panel);
-border-color: var(--bordeSutil);
 color: var(--acentoOscuro);
-box-shadow: var(--sombraFicha);
+border-bottom-color: var(--acento);
+background-color: transparent;
+font-weight: 700;
 }
 
 .cuerpoPasos {
@@ -828,6 +841,10 @@ grid-template-columns: minmax(0, 1fr);
 }
 
 .cabecera {
+padding: 0;
+}
+
+.contenidoCabecera {
 padding: 8px 11px;
 gap: 8px;
 }
