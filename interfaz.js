@@ -300,7 +300,7 @@ mode: "index",
 intersect: false
 },
 layout: {
-padding: { top: 8, right: 12, bottom: 4, left: 6 }
+padding: { top: 8, right: 16, bottom: 4, left: 6 }
 },
 plugins: {
 legend: {
@@ -348,18 +348,16 @@ eje.ticks = marcas;
 },
 ticks: {
 color: "#475569",
-font: { size: 11, weight: "600" },
+font: { size: 10.5, weight: "600" },
+maxRotation: 0,
+autoSkip: false,
 callback: function (valorMarca) {
-if (tau <= 0) {
-return formatearNumero(valorMarca, 4);
-}
-var multiplo = Math.round(valorMarca / tau);
-return multiplo === 0 ? "0" : multiplo + "\u03C4";
+return formatearNumero(valorMarca, 3) + " s";
 }
 },
 title: {
 display: true,
-text: "Tiempo t (5\u03C4 = " + formatearNumero(limiteTiempo, 4) + " s)",
+text: "Tiempo t (s)",
 color: "#475569",
 font: { size: 11, weight: "600" }
 }
