@@ -64,13 +64,17 @@ var intervaloRepeticion = null;
 function formatearNumero(valor, decimalesMaximos) {
 var limite = typeof decimalesMaximos === "number" ? decimalesMaximos : 4;
 var limpio = modelo.quitarCeroNegativo(Number(valor));
-if (!Number.isFinite(limpio)) {
+if (!Number.isFinite(limpio) || limpio === 0) {
 return "0";
 }
-if (Math.abs(limpio) > 0 && Math.abs(limpio) < 0.0001) {
-return limpio.toExponential(2);
+var magnitud = Math.abs(limpio);
+var decimalesNecesarios = limite;
+if (magnitud < 1) {
+var cerosIniciales = Math.max(0, -Math.floor(Math.log10(magnitud)) - 1);
+decimalesNecesarios = Math.min(12, Math.max(limite, cerosIniciales + 3));
 }
-return String(modelo.quitarCeroNegativo(Number(limpio.toFixed(limite))));
+var textoFijo = limpio.toFixed(decimalesNecesarios).replace(/\.?0+$/, "");
+return textoFijo === "-0" ? "0" : textoFijo;
 }
 
 function obtenerInductanciaEnUnidadVisible() {
@@ -315,7 +319,7 @@ return "";
 }
 var tiempo = elementos[0].parsed.x;
 var multiploTau = tau > 0 ? tiempo / tau : 0;
-return "t = " + formatearNumero(tiempo, 3) + " s (" + formatearNumero(multiploTau, 2) + "\u03C4)";
+return "t = " + formatearNumero(tiempo, 4) + " s (" + formatearNumero(multiploTau, 2) + "\u03C4)";
 },
 label: function (contexto) {
 return contexto.dataset.label + ": " + formatearNumero(contexto.parsed.y, 4) + " " + configuracion.unidad;
@@ -346,12 +350,16 @@ ticks: {
 color: "#475569",
 font: { size: 11, weight: "600" },
 callback: function (valorMarca) {
-return formatearNumero(valorMarca, 3) + " s";
+if (tau <= 0) {
+return formatearNumero(valorMarca, 4);
+}
+var multiplo = Math.round(valorMarca / tau);
+return multiplo === 0 ? "0" : multiplo + "\u03C4";
 }
 },
 title: {
 display: true,
-text: "Tiempo t (s)",
+text: "Tiempo t (5\u03C4 = " + formatearNumero(limiteTiempo, 4) + " s)",
 color: "#475569",
 font: { size: 11, weight: "600" }
 }
@@ -492,6 +500,7 @@ lineas: [
 }
 ]
 };
+
 var etapa4 = esCeroInicial
 ? {
 numero: 4,
