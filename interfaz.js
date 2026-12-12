@@ -467,12 +467,13 @@ lineas: [
 : {
 numero: 3,
 titulo: "Solución por variables separables",
-nota: "Se integra respecto al tiempo y se evalúa la condición inicial i<sub>L</sub>(0) = " + textoI0 + " A:",
+nota: "Se integra respecto al tiempo, se despeja i<sub>L</sub>(t) y se evalúa la condición inicial i<sub>L</sub>(0) = " + textoI0 + " A:",
 bloques: [
 {
-etiqueta: "Separación e integración",
+etiqueta: "Separación, integración y forma exponencial",
 lineas: [
-"\\int \\frac{di_L}{i_L} = -\\int " + prefijoCoef + "dt \\implies \\ln|i_L| = -" + prefijoCoef + "t + K"
+"\\int \\frac{di_L}{i_L} = -\\int " + prefijoCoef + "dt \\implies \\ln|i_L| = -" + prefijoCoef + "t + K",
+"i_L(t) = \\pm e^{K}\\,e^{-" + prefijoCoef + "t} = A\\," + expTau
 ]
 },
 {
@@ -491,7 +492,6 @@ lineas: [
 }
 ]
 };
-
 var etapa4 = esCeroInicial
 ? {
 numero: 4,
