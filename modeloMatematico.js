@@ -1,7 +1,7 @@
 "use strict";
 
 /*
-Normaliza el cero negativo (-0) de punto flotante IEEE-754 a 0 positivo.
+Normaliza el cero negativo (-0) a 0 positivo.
 Parametro: numero a limpiar.
 Retorna: 0 si el valor es exactamente cero; en cualquier otro caso conserva
 el valor original intacto (incluidos todos los valores negativos reales).
