@@ -435,6 +435,13 @@ var ecuacionInductor = textoL === "1"
 var ecuacionOhm = textoR === "3"
 ? "i_R = \\frac{v_L}{3} \\implies \\frac{3}{3}\\,v_L + i_L = 0 \\implies v_L + i_L = 0 \\quad (2)"
 : "i_R = \\frac{v_L}{" + textoR + "} \\implies \\frac{3}{" + textoR + "}\\,v_L + i_L = 0 \\quad (2)";
+var ecuacionEstandar = textoTau === "1"
+? "\\frac{di_L}{dt} + i_L = 0"
+: "\\frac{di_L}{dt} + \\frac{1}{" + textoTau + "}\\,i_L = 0 \\implies \\frac{di_L}{dt} + " + prefijoCoef + "i_L = 0";
+var notaEquivalenciaTau = textoTau === "1"
+? ""
+: " \\quad \\left(\\text{con } " + textoCoef + " = \\frac{1}{" + textoTau + "} = \\frac{1}{\\tau}\\right)";
+var formulaTau = "\\tau = \\frac{L}{R_{eq}} = \\frac{" + textoL + "}{" + textoReq + "} = " + textoTau + "\\text{ s}, \\qquad 5\\tau = " + textoCincoTau + "\\text{ s}";
 var enCero = modelo.evaluarCircuito(
 estado.resistencia,
 estado.inductancia,
@@ -458,7 +465,7 @@ lineas: [
 etiqueta: "Resistencia equivalente y constante de tiempo",
 lineas: [
 "R_{eq} = \\frac{" + textoR + "}{3} = " + textoReq + "\\,\\Omega",
-"\\tau = \\frac{3(" + textoL + ")}{" + textoR + "} = " + textoTau + "\\text{ s}, \\qquad 5\\tau = " + textoCincoTau + "\\text{ s}"
+formulaTau
 ]
 },
 {
@@ -476,17 +483,17 @@ titulo: "Solución por variables separables",
 nota: "Se integra respecto al tiempo, se despeja i<sub>L</sub>(t) y se evalúa la condición inicial i<sub>L</sub>(0) = " + textoI0 + " A:",
 bloques: [
 {
-etiqueta: "Separación, integración y forma exponencial",
-lineas: [
-"\\int \\frac{di_L}{i_L} = -\\int " + prefijoCoef + "dt \\implies \\ln|i_L| = -" + prefijoCoef + "t + K",
-"i_L(t) = \\pm e^{K}\\,e^{-" + prefijoCoef + "t} = A\\," + expTau
-]
-},
-{
 etiqueta: "Resistencia equivalente y constante de tiempo",
 lineas: [
 "R_{eq} = \\frac{" + textoR + "}{3} = " + textoReq + "\\,\\Omega",
-"\\tau = \\frac{3(" + textoL + ")}{" + textoR + "} = " + textoTau + "\\text{ s}, \\qquad 5\\tau = " + textoCincoTau + "\\text{ s}"
+formulaTau
+]
+},
+{
+etiqueta: "Separación, integración y forma exponencial",
+lineas: [
+"\\int \\frac{di_L}{i_L} = -\\int " + prefijoCoef + "dt \\implies \\ln|i_L| = -" + prefijoCoef + "t + K",
+"i_L(t) = \\pm e^{K}\\,e^{-" + prefijoCoef + "t} = A\\," + expTau + notaEquivalenciaTau
 ]
 },
 {
@@ -572,7 +579,7 @@ lineas: [
 : {
 numero: 5,
 titulo: "Potencias y conservación de energía",
-nota: "Bajo convención pasiva (p < 0 entrega, p > 0 absorbe), R disipa 1/3 de W<sub>0</sub> y 2i<sub>R</sub> absorbe 2/3:",
+nota: "Bajo convención pasiva (p < 0 entrega, p > 0 absorbe), al multiplicar v(t)·i(t) el exponente resulta -2t/τ y al integrar p(t) se obtiene w(t) (R disipa 1/3 de W<sub>0</sub> y 2i<sub>R</sub> absorbe 2/3):",
 bloques: [
 {
 etiqueta: "Potencias instantáneas (p = v \u00B7 i)",
@@ -637,7 +644,7 @@ lineas: [
 etiqueta: "Forma estándar homogénea",
 destacado: true,
 lineas: [
-"\\frac{di_L}{dt} + " + prefijoCoef + "i_L = 0"
+ecuacionEstandar
 ]
 }
 ]
